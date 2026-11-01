@@ -1,0 +1,9 @@
+[project]
+name = "colav-kb"
+version = "0.2.0"
+description = "Прототип базы знаний подсистемы предупреждения столкновений БВС (COLAV)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

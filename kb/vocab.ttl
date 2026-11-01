@@ -1,0 +1,289 @@
+@prefix colav: <http://colav.org/kb#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# СЛОВАРЬ ГРУПП ПОНЯТИЙ (7 обязательных групп)
+# ============================================================
+
+colav:ConceptGroup a owl:Class ;
+    rdfs:label "Группа понятий"@ru .
+
+colav:RoleGroup a colav:ConceptGroup ;
+    rdfs:label "Роли и участники"@ru ;
+    colav:color "#3B82F6" ;
+    colav:order 1 .
+
+colav:GoalMetricGroup a colav:ConceptGroup ;
+    rdfs:label "Цели и показатели"@ru ;
+    colav:color "#10B981" ;
+    colav:order 2 .
+
+colav:ProcessGroup a colav:ConceptGroup ;
+    rdfs:label "Бизнес-процессы и операции"@ru ;
+    colav:color "#F59E0B" ;
+    colav:order 3 .
+
+colav:InfoObjectGroup a colav:ConceptGroup ;
+    rdfs:label "Информационные объекты"@ru ;
+    colav:color "#8B5CF6" ;
+    colav:order 4 .
+
+colav:PhysicalObjectGroup a colav:ConceptGroup ;
+    rdfs:label "Физические объекты"@ru ;
+    colav:color "#EF4444" ;
+    colav:order 5 .
+
+colav:RuleLimitGroup a colav:ConceptGroup ;
+    rdfs:label "Бизнес-правила и ограничения"@ru ;
+    colav:color "#EC4899" ;
+    colav:order 6 .
+
+colav:SystemModuleGroup a colav:ConceptGroup ;
+    rdfs:label "Система, модули, внешние системы"@ru ;
+    colav:color "#06B6D4" ;
+    colav:order 7 .
+
+# ============================================================
+# СЛОВАРЬ ТИПОВ ОТНОШЕНИЙ СЕМАНТИЧЕСКОЙ СЕТИ
+# ============================================================
+
+colav:RelationSpec a owl:Class ;
+    rdfs:label "Спецификация отношения"@ru .
+
+colav:rel_isA a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "является"@ru ;
+    colav:inverseLabel "имеет подтип"@ru ;
+    colav:relationGroup "Родовидовые"@ru ;
+    colav:isTransitive true ;
+    colav:isAcyclic true ;
+    colav:sameGroupOnly true ;
+    colav:domainGroup colav:RoleGroup, colav:GoalMetricGroup, colav:ProcessGroup,
+                      colav:InfoObjectGroup, colav:PhysicalObjectGroup,
+                      colav:RuleLimitGroup, colav:SystemModuleGroup ;
+    colav:rangeGroup  colav:RoleGroup, colav:GoalMetricGroup, colav:ProcessGroup,
+                      colav:InfoObjectGroup, colav:PhysicalObjectGroup,
+                      colav:RuleLimitGroup, colav:SystemModuleGroup .
+
+colav:rel_instanceOf a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "экземпляр класса"@ru ;
+    colav:inverseLabel "имеет экземпляр"@ru ;
+    colav:relationGroup "Родовидовые"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic true ;
+    colav:sameGroupOnly true ;
+    colav:domainGroup colav:RoleGroup, colav:GoalMetricGroup, colav:ProcessGroup,
+                      colav:InfoObjectGroup, colav:PhysicalObjectGroup,
+                      colav:RuleLimitGroup, colav:SystemModuleGroup ;
+    colav:rangeGroup  colav:RoleGroup, colav:GoalMetricGroup, colav:ProcessGroup,
+                      colav:InfoObjectGroup, colav:PhysicalObjectGroup,
+                      colav:RuleLimitGroup, colav:SystemModuleGroup .
+
+colav:rel_hasMetric a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "имеет показатель"@ru ;
+    colav:inverseLabel "характеризует"@ru ;
+    colav:relationGroup "Атрибутивные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:SystemModuleGroup, colav:ProcessGroup,
+                      colav:PhysicalObjectGroup, colav:InfoObjectGroup,
+                      colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:GoalMetricGroup .
+
+colav:rel_hasProperty a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "имеет свойство"@ru ;
+    colav:inverseLabel "является свойством"@ru ;
+    colav:relationGroup "Атрибутивные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:PhysicalObjectGroup, colav:SystemModuleGroup,
+                      colav:InfoObjectGroup, colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:InfoObjectGroup, colav:GoalMetricGroup, colav:RuleLimitGroup .
+
+colav:rel_hasValue a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "имеет значение"@ru ;
+    colav:inverseLabel "является значением для"@ru ;
+    colav:relationGroup "Атрибутивные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:GoalMetricGroup, colav:PhysicalObjectGroup,
+                      colav:SystemModuleGroup, colav:InfoObjectGroup ;
+    colav:rangeGroup  colav:RuleLimitGroup, colav:GoalMetricGroup, colav:InfoObjectGroup .
+
+colav:rel_partOf a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "входит в"@ru ;
+    colav:inverseLabel "состоит из"@ru ;
+    colav:relationGroup "Часть – целое"@ru ;
+    colav:isTransitive true ;
+    colav:isAcyclic true ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:PhysicalObjectGroup, colav:SystemModuleGroup,
+                      colav:ProcessGroup, colav:InfoObjectGroup ;
+    colav:rangeGroup  colav:PhysicalObjectGroup, colav:SystemModuleGroup,
+                      colav:ProcessGroup, colav:InfoObjectGroup .
+
+colav:rel_performs a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "выполняет"@ru ;
+    colav:inverseLabel "выполняется"@ru ;
+    colav:relationGroup "Функциональные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:RoleGroup, colav:SystemModuleGroup, colav:PhysicalObjectGroup ;
+    colav:rangeGroup  colav:ProcessGroup .
+
+colav:rel_uses a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "использует"@ru ;
+    colav:inverseLabel "используется в"@ru ;
+    colav:relationGroup "Функциональные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:ProcessGroup, colav:SystemModuleGroup, colav:RoleGroup ;
+    colav:rangeGroup  colav:InfoObjectGroup, colav:PhysicalObjectGroup, colav:SystemModuleGroup .
+
+colav:rel_creates a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "формирует"@ru ;
+    colav:inverseLabel "формируется в"@ru ;
+    colav:relationGroup "Функциональные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:ProcessGroup, colav:SystemModuleGroup, colav:PhysicalObjectGroup ;
+    colav:rangeGroup  colav:InfoObjectGroup, colav:GoalMetricGroup .
+
+colav:rel_automates a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "автоматизирует"@ru ;
+    colav:inverseLabel "автоматизируется с помощью"@ru ;
+    colav:relationGroup "Функциональные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:SystemModuleGroup ;
+    colav:rangeGroup  colav:ProcessGroup .
+
+colav:rel_servesGoal a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "служит цели"@ru ;
+    colav:inverseLabel "обеспечивается за счёт"@ru ;
+    colav:relationGroup "Функциональные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:ProcessGroup, colav:SystemModuleGroup, colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:GoalMetricGroup .
+
+colav:rel_causes a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "вызывает"@ru ;
+    colav:inverseLabel "является следствием"@ru ;
+    colav:relationGroup "Причинно-следственные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:PhysicalObjectGroup, colav:ProcessGroup,
+                      colav:InfoObjectGroup, colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:ProcessGroup, colav:InfoObjectGroup, colav:GoalMetricGroup .
+
+colav:rel_conditionFor a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "является условием"@ru ;
+    colav:inverseLabel "требует условия"@ru ;
+    colav:relationGroup "Причинно-следственные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:RuleLimitGroup, colav:InfoObjectGroup, colav:PhysicalObjectGroup ;
+    colav:rangeGroup  colav:ProcessGroup, colav:InfoObjectGroup .
+
+colav:rel_precedes a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "предшествует"@ru ;
+    colav:inverseLabel "следует за"@ru ;
+    colav:relationGroup "Временные"@ru ;
+    colav:isTransitive true ;
+    colav:isAcyclic true ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:ProcessGroup ;
+    colav:rangeGroup  colav:ProcessGroup .
+
+colav:rel_regulates a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "регламентирует"@ru ;
+    colav:inverseLabel "регламентируется"@ru ;
+    colav:relationGroup "Нормативные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:ProcessGroup, colav:SystemModuleGroup,
+                      colav:PhysicalObjectGroup, colav:GoalMetricGroup .
+
+colav:rel_observedIn a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "наблюдается в"@ru ;
+    colav:inverseLabel "фиксирует объект"@ru ;
+    colav:relationGroup "Пространственные и количественные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:PhysicalObjectGroup ;
+    colav:rangeGroup  colav:InfoObjectGroup, colav:ProcessGroup .
+
+colav:rel_controlsThreshold a colav:RelationSpec, owl:ObjectProperty ;
+    rdfs:label "ограничивает величину"@ru ;
+    colav:inverseLabel "сравнивается с порогом"@ru ;
+    colav:relationGroup "Пространственные и количественные"@ru ;
+    colav:isTransitive false ;
+    colav:isAcyclic false ;
+    colav:sameGroupOnly false ;
+    colav:domainGroup colav:RuleLimitGroup ;
+    colav:rangeGroup  colav:GoalMetricGroup, colav:InfoObjectGroup .
+
+# ============================================================
+# СЛОВАРЬ ФРЕЙМОВОЙ МОДЕЛИ (КТ3)
+# ============================================================
+
+colav:FramePrototype a owl:Class ;
+    rdfs:label "Фрейм-прототип объекта"@ru .
+
+colav:RolePrototype a owl:Class ;
+    rdfs:subClassOf colav:FramePrototype ;
+    rdfs:label "Фрейм-прототип роли"@ru .
+
+colav:SituationFrame a owl:Class ;
+    rdfs:subClassOf colav:FramePrototype ;
+    rdfs:label "Фрейм-ситуация"@ru .
+
+colav:correspondsToFrame a owl:ObjectProperty ;
+    rdfs:label "соответствует фрейму"@ru ;
+    owl:inverseOf colav:mapsToConcept .
+
+colav:mapsToConcept a owl:ObjectProperty ;
+    rdfs:label "соответствует понятию сети"@ru ;
+    owl:inverseOf colav:correspondsToFrame .
+
+colav:inheritance a owl:AnnotationProperty ;
+    rdfs:label "указатель наследования (U/S/R/O)"@ru .
+
+colav:defaultValue a owl:AnnotationProperty ;
+    rdfs:label "значение слота по умолчанию"@ru .
+
+colav:onAdded a owl:AnnotationProperty ;
+    rdfs:label "демон IF-ADDED"@ru .
+
+colav:onRemoved a owl:AnnotationProperty ;
+    rdfs:label "демон IF-REMOVED"@ru .
+
+colav:ifNeeded a owl:AnnotationProperty ;
+    rdfs:label "демон IF-NEEDED"@ru .
+
+colav:attachedProcedure a owl:AnnotationProperty ;
+    rdfs:label "присоединённая процедура"@ru .
+
+colav:createdAt a owl:DatatypeProperty ;
+    rdfs:label "дата создания"@ru ;
+    rdfs:range xsd:dateTime .
+
+colav:updatedBy a owl:DatatypeProperty ;
+    rdfs:label "автор последнего изменения"@ru ;
+    rdfs:range xsd:string .

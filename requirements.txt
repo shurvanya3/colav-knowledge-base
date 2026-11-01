@@ -1,0 +1,6 @@
+rdflib>=7.0.0
+owlrl>=6.0.2
+pyshacl>=0.25.0
+streamlit>=1.30.0
+streamlit-agraph>=0.0.45
+pytest>=8.0.0
