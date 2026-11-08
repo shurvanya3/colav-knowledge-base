@@ -1,0 +1,66 @@
+@prefix colav: <http://colav.org/kb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+colav:LogEvent_0001 a colav:ChangeEvent ;
+    rdfs:label "Добавлена вершина сети: Понятие «Тестовое понятие» (Физические объекты)"@ru ;
+    colav:logOrder 1 ;
+    colav:payloadJson "{\"id\": 1, \"timestamp\": \"2026-12-14T18:22:03+03:00\", \"action_type\": \"Добавлена вершина сети\", \"summary\": \"Понятие «Тестовое понятие» (Физические объекты)\", \"added_triples\": [\"colav:TestovoePonyatie rdf:type colav:Concept\", \"colav:TestovoePonyatie rdfs:label 'Тестовое понятие'\", \"colav:TestovoePonyatie colav:inGroup colav:PhysicalObjectGroup\", \"colav:TestovoePonyatie colav:createdAt '2026-12-14'\", \"colav:TestovoePonyatie colav:modifiedBy 'student'\", \"colav:TestovoePonyatie rdfs:comment 'Определение своими словами'\"], \"removed_triples\": [], \"validation\": \"Словарь групп: пройдено, дубликатов нет\", \"suggestion\": \"Рекомендуется создать соответствующий фрейм для «Тестовое понятие» (модуль фреймов — КТ3).\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:22:03+03:00" .
+
+colav:LogEvent_0002 a colav:ChangeEvent ;
+    rdfs:label "Отклонена связь сети: Попытка добавить недопустимую связь"@ru ;
+    colav:logOrder 2 ;
+    colav:payloadJson "{\"id\": 2, \"timestamp\": \"2026-12-14T18:22:31+03:00\", \"action_type\": \"Отклонена связь сети\", \"summary\": \"Попытка добавить недопустимую связь\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"ОШИБКА: Нарушение области значений для «имеет показатель»: группа «Система, модули, внешние системы» недопустима справа (разрешены: Цели и показатели).\", \"suggestion\": \"Исправьте тип отношения или выберите понятия допустимых групп.\", \"saved_file\": \"не сохранялось\"}" ;
+    colav:timestamp "2026-12-14T18:22:31+03:00" .
+
+colav:LogEvent_0003 a colav:ChangeEvent ;
+    rdfs:label "Добавлена связь сети: Тестовое понятие — входит в → Алгоритм Фарнебека (CUDA)"@ru ;
+    colav:logOrder 3 ;
+    colav:payloadJson "{\"id\": 3, \"timestamp\": \"2026-12-14T18:22:46+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Тестовое понятие — входит в → Алгоритм Фарнебека (CUDA)\", \"added_triples\": [\"colav:TestovoePonyatie colav:rel_partOf colav:FarnebackAlgorithm\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:22:46+03:00" .
+
+colav:LogEvent_0004 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод (КТ4): Сработало правил: 7, конфликтов: 0"@ru ;
+    colav:logOrder 4 ;
+    colav:payloadJson "{\"id\": 4, \"timestamp\": \"2026-12-14T18:27:18+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 7, конфликтов: 0\", \"added_triples\": [\"colav:InstTelemetryLowTexture colav:slotEgoMotionFallback 'true'\", \"colav:InstTelemetryLowTexture colav:slotSafetyMode 'HOVER_BRAKE_FAILSAFE'\", \"colav:InstTelemetryLowTexture colav:slotOperatorAlertRequired 'true'\", \"colav:InstObsTree colav:slotThreatGrade 'CRITICAL'\", \"colav:InstObsWire colav:slotThreatGrade 'CRITICAL'\", \"colav:InstObsTree colav:slotFsmState 'ALERT_WARNING'\", \"colav:ScenarioObs_20261214152711683828 colav:slotFlowMethod 'DENSE_DIS_FLOW'\", \"colav:InstObsBuilding colav:slotSafeDistanceOk 'true'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:18+03:00" .
+
+colav:LogEvent_0005 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария (КТ4): Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы"@ru ;
+    colav:logOrder 5 ;
+    colav:payloadJson "{\"id\": 5, \"timestamp\": \"2026-12-14T18:27:18+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:18+03:00" .
+
+colav:LogEvent_0006 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод (КТ4): Сработало правил: 3, конфликтов: 0"@ru ;
+    colav:logOrder 6 ;
+    colav:payloadJson "{\"id\": 6, \"timestamp\": \"2026-12-14T18:27:29+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 3, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261214152711683828 colav:slotThreatGrade 'CRITICAL'\", \"colav:ScenarioObs_20261214152711683828 colav:slotFsmState 'ALERT_CRITICAL'\", \"colav:ScenarioObs_20261214152711683828 colav:slotManeuverCmd 'HOVER_BRAKE'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:29+03:00" .
+
+colav:LogEvent_0007 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария (КТ4): Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров"@ru ;
+    colav:logOrder 7 ;
+    colav:payloadJson "{\"id\": 7, \"timestamp\": \"2026-12-14T18:27:29+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:29+03:00" .
+
+colav:LogEvent_0008 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод (КТ4): Сработало правил: 2, конфликтов: 0"@ru ;
+    colav:logOrder 8 ;
+    colav:payloadJson "{\"id\": 8, \"timestamp\": \"2026-12-14T18:27:36+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261214152711683828 colav:slotManeuverCmd 'STEER_LEFT'\", \"colav:ScenarioObs_20261214152711683828 colav:slotActuatorMode 'DYNAMIC_EVASION'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:36+03:00" .
+
+colav:LogEvent_0009 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария (КТ4): Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию"@ru ;
+    colav:logOrder 9 ;
+    colav:payloadJson "{\"id\": 9, \"timestamp\": \"2026-12-14T18:27:36+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:36+03:00" .
+
+colav:LogEvent_0010 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария (КТ4): Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена"@ru ;
+    colav:logOrder 10 ;
+    colav:payloadJson "{\"id\": 10, \"timestamp\": \"2026-12-14T18:27:41+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-14T18:27:41+03:00" .
+
+<http://colav.org/kb/graph/logs> rdfs:label "Журнал изменений БЗ"@ru .
+
