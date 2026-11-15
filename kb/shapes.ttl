@@ -1,0 +1,89 @@
+@prefix colav: <http://colav.org/kb#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# ФОРМЫ ВАЛИДАЦИИ SHACL ДЛЯ ФРЕЙМОВОЙ МОДЕЛИ COLAV
+# ============================================================
+
+colav:SystemEntityShape a sh:NodeShape ;
+    sh:targetClass colav:SystemEntityFrame ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Каждый фрейм должен иметь человекочитаемое имя (rdfs:label)."@ru ;
+    ] ;
+    sh:property [
+        sh:path colav:slotEntityId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "Обязателен строковый идентификатор сущности (slotEntityId)."@ru ;
+    ] .
+
+colav:SensorNodeShape a sh:NodeShape ;
+    sh:targetClass colav:SensorNodeFrame ;
+    sh:property [
+        sh:path colav:slotFrameRateHz ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 120.0 ;
+        sh:message "Частота кадров (R) должна находиться в диапазоне от 1.0 до 120.0 Гц."@ru ;
+    ] .
+
+colav:MonoCameraShape a sh:NodeShape ;
+    sh:targetClass colav:MonoCameraFrame ;
+    sh:property [
+        sh:path colav:slotResolutionWidth ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 160 ;
+        sh:maxInclusive 3840 ;
+        sh:message "Ширина кадра должна быть целым числом от 160 до 3840 пикселей."@ru ;
+    ] .
+
+colav:SoftwareModuleShape a sh:NodeShape ;
+    sh:targetClass colav:SoftwareModuleFrame ;
+    sh:property [
+        sh:path colav:slotLatencyMs ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.1 ;
+        sh:maxInclusive 200.0 ;
+        sh:message "Задержка обработки (R) должна быть в диапазоне от 0.1 до 200.0 мс."@ru ;
+    ] ;
+    sh:property [
+        sh:path colav:slotUsesSensor ;
+        sh:class colav:SensorNodeFrame ;
+        sh:message "Слот slotUsesSensor должен ссылаться на экземпляр SensorNodeFrame."@ru ;
+    ] ;
+    sh:property [
+        sh:path colav:slotRunsOn ;
+        sh:class colav:OnboardComputeFrame ;
+        sh:message "Слот slotRunsOn должен ссылаться на экземпляр OnboardComputeFrame."@ru ;
+    ] .
+
+colav:ObstacleObservationShape a sh:NodeShape ;
+    sh:targetClass colav:ObstacleObservationFrame ;
+    sh:property [
+        sh:path colav:slotTtcSec ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.05 ;
+        sh:maxInclusive 60.0 ;
+        sh:message "Время до столкновения TTC (R) должно быть в диапазоне от 0.05 до 60.0 с."@ru ;
+    ] ;
+    sh:property [
+        sh:path colav:slotSectorRisk ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 100.0 ;
+        sh:message "Плотность риска в секторе (R) должна быть от 0.0 до 100.0 %."@ru ;
+    ] .
+
+colav:TelemetryShape a sh:NodeShape ;
+    sh:targetClass colav:TelemetryFrame ;
+    sh:property [
+        sh:path colav:slotTextureScore ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Оценка текстуры сцены (R) должна быть в диапазоне от 0.0 до 1.0."@ru ;
+    ] .
