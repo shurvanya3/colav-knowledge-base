@@ -1,4 +1,4 @@
-"""Экран Streamlit «Правила и вывод» (КТ4)."""
+"""Экран Streamlit «Правила и вывод»."""
 from __future__ import annotations
 
 import streamlit as st
@@ -17,7 +17,7 @@ def render_rules_tab(store: KnowledgeBaseStore, rule_engine: RuleEngine) -> None
         )
     st.subheader("База продукционных правил и механизм вывода")
     rules = rule_engine.load_rules()
-    st.caption(f"Загружено правил из `kb/rules.ttl`: **{len(rules)}** (цель ≥ 20)")
+    st.caption(f"Загружено правил из `kb/rules.ttl`: **{len(rules)}**")
 
     with st.expander("Таблица продукционных правил <i, Q, P, A → B, N>", expanded=False):
         rows = [
@@ -145,7 +145,7 @@ def render_rules_tab(store: KnowledgeBaseStore, rule_engine: RuleEngine) -> None
                     )
 
     st.divider()
-    with st.expander("Добавить новое продукционное правило (КТ5)", expanded=False):
+    with st.expander("Добавить новое продукционное правило", expanded=False):
         with st.form("kt5_add_rule_form"):
             r_id = st.text_input("Идентификатор правила (например, R21)", value="R21")
             r_label = st.text_input("Название правила", value="Предупреждение при низкой освещённости")

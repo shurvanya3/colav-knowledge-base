@@ -1,4 +1,4 @@
-"""Единый 7-шаговый конвейер интерактивного перестроения БЗ COLAV (КТ5)."""
+"""Единый 7-шаговый конвейер интерактивного перестроения БЗ COLAV."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

@@ -296,7 +296,7 @@ class KnowledgeBaseStore:
         return edges
 
     # ------------------------------------------------------------------
-    # Запрос 1: Карточка понятия (собственные + унаследованные свойства)
+    # Карточка понятия (собственные + унаследованные свойства)
     # ------------------------------------------------------------------
 
     def get_concept_details(self, concept_uri: str) -> Optional[dict]:
@@ -390,7 +390,7 @@ class KnowledgeBaseStore:
         }
 
     # ------------------------------------------------------------------
-    # Валидация по словарю отношений и проверка целостности (Запрос 4)
+    # Валидация по словарю отношений и проверка целостности
     # ------------------------------------------------------------------
 
     def validate_new_edge(self, subj_uri: str, rel_uri: str, obj_uri: str) -> Tuple[bool, List[str]]:
@@ -633,7 +633,7 @@ class KnowledgeBaseStore:
             added_triples=added_str,
             removed_triples=[],
             validation="Словарь групп: пройдено, дубликатов нет",
-            suggestion=f"Рекомендуется создать соответствующий фрейм для «{clean_label}» (модуль фреймов — КТ3).",
+            suggestion=f"Рекомендуется создать соответствующий фрейм для «{clean_label}».",
             saved_file=saved_path.name,
         )
         return {"ok": True, "uri": str(candidate_uri), "event": event}
@@ -748,7 +748,7 @@ class KnowledgeBaseStore:
         return {"ok": True, "event": event}
 
     # ------------------------------------------------------------------
-    # Запрос 3: SPARQL-запросы к графу
+    # SPARQL-запросы к графу
     # ------------------------------------------------------------------
 
     def run_sparql(self, query_text: str) -> Tuple[List[str], List[Dict[str, str]]]:

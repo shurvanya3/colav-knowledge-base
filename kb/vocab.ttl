@@ -240,7 +240,7 @@ colav:rel_controlsThreshold a colav:RelationSpec, owl:ObjectProperty ;
     colav:rangeGroup  colav:GoalMetricGroup, colav:InfoObjectGroup .
 
 # ============================================================
-# СЛОВАРЬ ФРЕЙМОВОЙ МОДЕЛИ (КТ3)
+# СЛОВАРЬ ФРЕЙМОВОЙ МОДЕЛИ
 # ============================================================
 
 colav:FramePrototype a owl:Class ;

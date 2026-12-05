@@ -1,4 +1,4 @@
-"""Экран Streamlit «Сценарии» (КТ4)."""
+"""Экран Streamlit «Сценарии»."""
 from __future__ import annotations
 
 from typing import Any, Dict

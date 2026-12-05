@@ -228,7 +228,7 @@ class RuleEngine:
         if self.trace:
             self.store.save_graph("frames")
             self.store._record_change(
-                action_type="Прямой вывод (КТ4)",
+                action_type="Прямой вывод",
                 summary=f"Сработало правил: {len(self.trace)}, конфликтов: {len(self.conflict_log)}",
                 added_triples=[t for step in self.trace for t in step.added_triples],
                 removed_triples=[],

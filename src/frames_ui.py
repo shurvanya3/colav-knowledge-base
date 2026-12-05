@@ -40,7 +40,7 @@ WHERE {
 
 
 def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
-    """Отрисовывает экран «Фреймы» (КТ3)."""
+    """Отрисовывает экран «Фреймы»."""
     with st.expander("Как пользоваться этой вкладкой", expanded=False):
         st.markdown(
             "На этой вкладке сущности системы COLAV описаны как фреймы: классы-прототипы и конкретные "
@@ -140,12 +140,15 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
             physics=not hierarchical,
             hierarchical=hierarchical,
         )
-        agraph(nodes=nodes, edges=edges, config=cfg)
+        clicked_frame_id = agraph(nodes=nodes, edges=edges, config=cfg)
 
     # --- Карточка фрейма и переход к сети ---
     st.subheader("Карточка фрейма (собственные и унаследованные слоты U/S/R/O)")
     all_frames = engine.list_prototypes() + engine.list_instances()
     label_to_uri = {f"{f['label']} ({f['id']})": f["uri"] for f in all_frames}
+    id_to_label = {f["id"]: f"{f['label']} ({f['id']})" for f in all_frames}
+    if clicked_frame_id and clicked_frame_id in id_to_label:
+        st.session_state["frame_card_select"] = id_to_label[clicked_frame_id]
     selected_name = st.selectbox("Выберите фрейм:", list(label_to_uri.keys()), key="frame_card_select")
 
     if selected_name:
@@ -157,6 +160,7 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
 
         if card["maps_to_concept"]:
             st.info(f"Связь с семантической сетью (`colav:mapsToConcept`): `{card['maps_to_concept']}`")
+            st.session_state["selected_concept_uri"] = card["maps_to_concept"]
 
         if card["slots"]:
             st.dataframe(
@@ -230,8 +234,8 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
                         st.success(msg)
                         st.rerun()
 
-    # --- Вставка прототипа в середину иерархии (КТ5) ---
-    with st.expander("Вставка прототипа в середину иерархии (КТ5)", expanded=False):
+    # --- Вставка прототипа в середину иерархии ---
+    with st.expander("Вставка прототипа в середину иерархии", expanded=False):
         protos = engine.list_prototypes()
         proto_map = {f"{p['label']} ({p['id']})": p["uri"] for p in protos}
         if proto_map:
