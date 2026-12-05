@@ -800,15 +800,15 @@ def main() -> None:
     main_col, side_col = st.columns([0.72, 0.28], gap="medium")
 
     with main_col:
-        tab_semnet, tab_frames, tab_scenarios, tab_rules = st.tabs(
-            [
-                "Семантическая сеть",
-                "Фреймы",
-                "Сценарии",
-                "Правила и вывод",
-            ]
+        active_tab = st.radio(
+            "Раздел",
+            options=["Семантическая сеть", "Фреймы", "Сценарии", "Правила и вывод"],
+            horizontal=True,
+            label_visibility="collapsed",
+            key="active_tab",
         )
-        with tab_semnet:
+        st.divider()
+        if active_tab == "Семантическая сеть":
             with st.expander("Как пользоваться этой вкладкой", expanded=False):
                 st.markdown(
                     "Карта связей системы COLAV: модули, датчики, процессы и правила в виде графа. "
@@ -817,11 +817,11 @@ def main() -> None:
                     "находит самый короткий путь) и **DFS** (поиск в глубину, идёт по одной ветке до конца)."
                 )
             _render_semnet_tab(store)
-        with tab_frames:
+        elif active_tab == "Фреймы":
             render_frames_tab(store, frame_engine)
-        with tab_scenarios:
+        elif active_tab == "Сценарии":
             render_scenarios_tab(store, scenario_engine)
-        with tab_rules:
+        elif active_tab == "Правила и вывод":
             render_rules_tab(store, rule_engine)
 
     with side_col:
@@ -851,7 +851,75 @@ def main() -> None:
             if align["alignment_table"]:
                 st.dataframe(align["alignment_table"], use_container_width=True, hide_index=True)
 
-        _render_local_concept_graph(store)
+        if active_tab == "Семантическая сеть":
+            _render_local_concept_graph(store)
+        elif active_tab == "Фреймы":
+            _render_local_frame_graph(frame_engine)
+
+
+def _render_local_frame_graph(engine: FrameEngine) -> None:
+    """Отрисовывает в правой панели локальный граф прямых связей выбранного фрейма."""
+    sel_id = st.session_state.get("selected_frame_id")
+    sel_uri = st.session_state.get("selected_frame_uri")
+    if not sel_id and not sel_uri:
+        return
+
+    raw_nodes, raw_edges = engine.get_frames_graph_data()
+    nodes_by_id = {n["id"]: n for n in raw_nodes}
+    center_id = sel_id if sel_id in nodes_by_id else (sel_uri if sel_uri in nodes_by_id else None)
+    if not center_id:
+        return
+
+    center = nodes_by_id[center_id]
+    direct_edges = [
+        e for e in raw_edges
+        if e["source"] == center_id or e["target"] == center_id
+    ]
+    neighbor_ids = {center_id}
+    for e in direct_edges:
+        neighbor_ids.add(e["source"])
+        neighbor_ids.add(e["target"])
+
+    color_map = {
+        "prototype": "#3B82F6",
+        "role": "#10B981",
+        "situation": "#EF4444",
+        "instance": "#F59E0B",
+    }
+
+    with st.expander(f"Прямые связи фрейма: {center['label']}", expanded=True):
+        if not direct_edges:
+            st.caption("У выбранного фрейма нет прямых связей.")
+            return
+        nodes = []
+        for nid in neighbor_ids:
+            n = nodes_by_id.get(nid)
+            if not n:
+                continue
+            is_center = nid == center_id
+            color = color_map.get(n["kind"], "#64748B")
+            nodes.append(
+                Node(
+                    id=nid,
+                    label=_wrap_label(n["label"], max_len=16),
+                    shape="box",
+                    color=color,
+                    borderWidth=4 if is_center else 1,
+                    font={"color": "#FFFFFF", "size": 12},
+                )
+            )
+        edges = [
+            Edge(
+                source=e["source"],
+                target=e["target"],
+                label=e["label"],
+                color="#94A3B8",
+                font={"color": "#CBD5E1", "size": 10, "strokeWidth": 0},
+            )
+            for e in direct_edges
+        ]
+        cfg = Config(width="100%", height=340, directed=True, physics=True, hierarchical=False)
+        agraph(nodes=nodes, edges=edges, config=cfg)
 
 
 def _render_local_concept_graph(store: KnowledgeBaseStore) -> None:
@@ -877,49 +945,48 @@ def _render_local_concept_graph(store: KnowledgeBaseStore) -> None:
         neighbor_uris.add(e["subject"])
         neighbor_uris.add(e["object"])
 
-    st.markdown(f"**Прямые связи: {center['label']}**")
-    if not direct_edges:
-        st.caption("У выбранного понятия пока нет прямых связей.")
-        return
+    with st.expander(f"Прямые связи понятия: {center['label']}", expanded=True):
+        if not direct_edges:
+            st.caption("У выбранного понятия пока нет прямых связей.")
+            return
 
-    nodes = []
-    for uri in neighbor_uris:
-        c = concepts_by_uri.get(uri)
-        if not c:
-            continue
-        is_center = uri == selected_uri
-        color = "#EAB308" if is_center else c["color"]
-        text_color = "#0F172A" if is_center else "#FFFFFF"
-        shape = "diamond" if c["is_event"] else "box"
-        nodes.append(
-            Node(
-                id=uri,
-                label=_wrap_label(c["label"], max_len=16),
-                shape=shape,
-                color=color,
-                font={"color": text_color, "size": 12},
+        nodes = []
+        for uri in neighbor_uris:
+            c = concepts_by_uri.get(uri)
+            if not c:
+                continue
+            is_center = uri == selected_uri
+            shape = "diamond" if c["is_event"] else "box"
+            nodes.append(
+                Node(
+                    id=uri,
+                    label=_wrap_label(c["label"], max_len=16),
+                    shape=shape,
+                    color=c["color"],
+                    borderWidth=4 if is_center else 1,
+                    font={"color": "#FFFFFF", "size": 12},
+                )
             )
-        )
 
-    edges = [
-        Edge(
-            source=e["subject"],
-            target=e["object"],
-            label=e["predicate_label"],
-            color="#94A3B8",
-            font={"color": "#CBD5E1", "size": 10, "strokeWidth": 0},
-        )
-        for e in direct_edges
-    ]
+        edges = [
+            Edge(
+                source=e["subject"],
+                target=e["object"],
+                label=e["predicate_label"],
+                color="#94A3B8",
+                font={"color": "#CBD5E1", "size": 10, "strokeWidth": 0},
+            )
+            for e in direct_edges
+        ]
 
-    cfg = Config(
-        width=360,
-        height=340,
-        directed=True,
-        physics=True,
-        hierarchical=False,
-    )
-    agraph(nodes=nodes, edges=edges, config=cfg)
+        cfg = Config(
+            width="100%",
+            height=340,
+            directed=True,
+            physics=True,
+            hierarchical=False,
+        )
+        agraph(nodes=nodes, edges=edges, config=cfg)
 
 
 if __name__ == "__main__":

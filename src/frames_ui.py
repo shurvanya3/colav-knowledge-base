@@ -146,12 +146,19 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
     st.subheader("Карточка фрейма (собственные и унаследованные слоты U/S/R/O)")
     all_frames = engine.list_prototypes() + engine.list_instances()
     label_to_uri = {f"{f['label']} ({f['id']})": f["uri"] for f in all_frames}
-    id_to_label = {f["id"]: f"{f['label']} ({f['id']})" for f in all_frames}
-    if clicked_frame_id and clicked_frame_id in id_to_label:
-        st.session_state["frame_card_select"] = id_to_label[clicked_frame_id]
+    label_to_id = {f"{f['label']} ({f['id']})": f["id"] for f in all_frames}
+    lookup_to_label: dict[str, str] = {}
+    for f in all_frames:
+        lbl = f"{f['label']} ({f['id']})"
+        lookup_to_label[f["id"]] = lbl
+        lookup_to_label[f["uri"]] = lbl
+    if clicked_frame_id and clicked_frame_id in lookup_to_label:
+        st.session_state["frame_card_select"] = lookup_to_label[clicked_frame_id]
     selected_name = st.selectbox("Выберите фрейм:", list(label_to_uri.keys()), key="frame_card_select")
 
     if selected_name:
+        st.session_state["selected_frame_uri"] = label_to_uri[selected_name]
+        st.session_state["selected_frame_id"] = label_to_id[selected_name]
         card = engine.get_frame_card(label_to_uri[selected_name], trigger_if_needed=True)
         meta1, meta2, meta3 = st.columns(3)
         meta1.write(f"**Тип:** `{card['kind']}`")
