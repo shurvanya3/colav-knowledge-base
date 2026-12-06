@@ -800,12 +800,25 @@ def main() -> None:
     main_col, side_col = st.columns([0.72, 0.28], gap="medium")
 
     with main_col:
+        st.markdown(
+            """<style>
+            div[data-testid="stButtonGroup"] button {
+                min-height: 2.8rem !important;
+                padding: 0.45rem 0.9rem !important;
+            }
+            div[data-testid="stButtonGroup"] button p {
+                font-size: 1.17rem !important;
+            }
+            </style>""",
+            unsafe_allow_html=True,
+        )
         active_tab = (
             st.segmented_control(
                 "Раздел",
                 options=["Семантическая сеть", "Фреймы", "Сценарии", "Правила и вывод"],
                 default="Семантическая сеть",
                 label_visibility="collapsed",
+                width="stretch",
                 key="active_tab",
             )
             or "Семантическая сеть"
