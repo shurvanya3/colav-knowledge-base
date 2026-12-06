@@ -800,12 +800,15 @@ def main() -> None:
     main_col, side_col = st.columns([0.72, 0.28], gap="medium")
 
     with main_col:
-        active_tab = st.radio(
-            "Раздел",
-            options=["Семантическая сеть", "Фреймы", "Сценарии", "Правила и вывод"],
-            horizontal=True,
-            label_visibility="collapsed",
-            key="active_tab",
+        active_tab = (
+            st.segmented_control(
+                "Раздел",
+                options=["Семантическая сеть", "Фреймы", "Сценарии", "Правила и вывод"],
+                default="Семантическая сеть",
+                label_visibility="collapsed",
+                key="active_tab",
+            )
+            or "Семантическая сеть"
         )
         st.divider()
         if active_tab == "Семантическая сеть":
@@ -919,7 +922,12 @@ def _render_local_frame_graph(engine: FrameEngine) -> None:
             for e in direct_edges
         ]
         cfg = Config(width="100%", height=340, directed=True, physics=True, hierarchical=False)
-        agraph(nodes=nodes, edges=edges, config=cfg)
+        clicked = agraph(nodes=nodes, edges=edges, config=cfg)
+        if clicked and clicked in nodes_by_id and clicked != center_id:
+            n_clicked = nodes_by_id[clicked]
+            st.session_state["frame_card_select"] = f"{n_clicked['label']} ({n_clicked['id']})"
+            st.session_state["selected_frame_id"] = n_clicked["id"]
+            st.rerun()
 
 
 def _render_local_concept_graph(store: KnowledgeBaseStore) -> None:
@@ -986,7 +994,10 @@ def _render_local_concept_graph(store: KnowledgeBaseStore) -> None:
             physics=True,
             hierarchical=False,
         )
-        agraph(nodes=nodes, edges=edges, config=cfg)
+        clicked = agraph(nodes=nodes, edges=edges, config=cfg)
+        if clicked and clicked in concepts_by_uri and clicked != selected_uri:
+            st.session_state["selected_concept_uri"] = clicked
+            st.rerun()
 
 
 if __name__ == "__main__":
