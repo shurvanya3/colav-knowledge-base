@@ -62,3 +62,9 @@ colav:LogEvent_0010 a colav:ChangeEvent ;
     colav:payloadJson "{\"id\": 10, \"timestamp\": \"2026-12-15T00:32:07+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Веб-HUD — использует → Пакет метрик JSON\", \"added_triples\": [\"colav:VebHud colav:rel_uses colav:MetricsPacketJSON\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
     colav:timestamp "2026-12-15T00:32:07+03:00" .
 
+colav:LogEvent_0011 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 2, конфликтов: 0"@ru ;
+    colav:logOrder 11 ;
+    colav:payloadJson "{\"id\": 11, \"timestamp\": \"2026-12-15T01:37:50+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotThreatGrade 'CRITICAL'\", \"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotFsmState 'ALERT_WARNING'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T01:37:50+03:00" .
+
