@@ -43,6 +43,15 @@ colav:CorridorAdvisor a colav:Concept ;
         colav:FocusOfExpansion ;
     rdfs:comment "Модуль построения гибридной карты занятости 3x3 вокруг FOE и выбора команды манёвра (CLEAR, STEER_LEFT, STEER_RIGHT, CLIMB, HOVER_BRAKE)."@ru .
 
+colav:DetektorYoloe a colav:Concept ;
+    rdfs:label "Детектор YOLOE"@ru ;
+    colav:createdAt "2026-12-14"^^xsd:date ;
+    colav:inGroup colav:SystemModuleGroup ;
+    colav:modifiedBy "user"@ru ;
+    colav:rel_creates colav:SemanticMask ;
+    colav:rel_isA colav:SemanticDetectorModule ;
+    rdfs:comment "Модуль семантической детекции/сегментации с поддержкой текстовых промптов и prompt-free режима."@ru .
+
 colav:ExternalControlLoop a colav:Concept ;
     rdfs:label "Внешний контур управления"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
@@ -53,6 +62,16 @@ colav:ExternalControlLoop a colav:Concept ;
     colav:rel_uses colav:EmergencyBrakeCommand,
         colav:ROS2AndMAVLink ;
     rdfs:comment "Бортовой потребитель выходных команд и данных подсистемы (планировщик пути и автопилот)."@ru .
+
+colav:FarnebackAlgorithm a colav:Concept ;
+    rdfs:label "Алгоритм Фарнебека (CUDA)"@ru ;
+    colav:createdAt "2026-12-03"^^xsd:date ;
+    colav:inGroup colav:SystemModuleGroup ;
+    colav:modifiedBy "developer"@ru ;
+    colav:rel_creates colav:OpticalFlowField ;
+    colav:rel_hasMetric colav:FPSMetric ;
+    colav:rel_instanceOf colav:OpticalFlowModule ;
+    rdfs:comment "Конкретная реализация плотного оптического потока методом полиномиального расширения на графическом ускорителе."@ru .
 
 colav:FoeTtcModule a colav:Concept ;
     rdfs:label "Модуль расчёта FOE и TTC (foe_ttc.py)"@ru ;
@@ -99,6 +118,15 @@ colav:JetsonOrinNX a colav:Concept ;
         colav:LatencyMetric ;
     colav:rel_instanceOf colav:OnboardComputer ;
     rdfs:comment "Конкретный бортовой вычислительный модуль (1024 CUDA-ядра, 16 ГБ) для развёртывания подсистемы COLAV."@ru .
+
+colav:KlassifikatorSfc a colav:Concept ;
+    rdfs:label "Классификатор СfC"@ru ;
+    colav:createdAt "2026-12-15"^^xsd:date ;
+    colav:inGroup colav:SystemModuleGroup ;
+    colav:modifiedBy "user"@ru ;
+    colav:rel_partOf colav:COLAVSubsystem ;
+    colav:rel_uses colav:MambaFeatureVector ;
+    rdfs:comment "Одна из альтернативных временных моделей \"Closed-form Continious-time\". Учитывает dt и поддерживает экспорт в ONNX."@ru .
 
 colav:LiveObjectPredictor a colav:Concept ;
     rdfs:label "Объектный предиктор траекторий (LiveObjectPredictor)"@ru ;
@@ -175,14 +203,6 @@ colav:TestEngineer a colav:Concept ;
         colav:VideoStream ;
     rdfs:comment "Специалист, выполняющий стендовую отладку конвейера и пакетный анализ метрик."@ru .
 
-colav:TestovoePonyatie a colav:Concept ;
-    rdfs:label "Тестовое понятие"@ru ;
-    colav:createdAt "2026-12-14"^^xsd:date ;
-    colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "user"@ru ;
-    colav:rel_partOf colav:FarnebackAlgorithm ;
-    rdfs:comment "Определение своими словами"@ru .
-
 colav:UAVOperator a colav:Concept ;
     rdfs:label "Оператор БВС"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
@@ -193,6 +213,15 @@ colav:UAVOperator a colav:Concept ;
     colav:rel_uses colav:DangerMask,
         colav:MetricsPacketJSON ;
     rdfs:comment "Человек, контролирующий полёт БВС и получающий визуальную карту рисков и тревоги."@ru .
+
+colav:VebHud a colav:Concept ;
+    rdfs:label "Веб-HUD"@ru ;
+    colav:createdAt "2026-12-15"^^xsd:date ;
+    colav:inGroup colav:SystemModuleGroup ;
+    colav:modifiedBy "user"@ru ;
+    colav:rel_partOf colav:COLAVSubsystem ;
+    colav:rel_uses colav:MetricsPacketJSON ;
+    rdfs:comment "Локальный веб-сервер для отображения телеметрии оператору и живой подстройки порогов HybridAlertFSM"@ru .
 
 colav:CenterDangerThreshold a colav:Concept ;
     rdfs:label "Порог опасной доли в центре (0,15)"@ru ;
@@ -223,16 +252,6 @@ colav:EmergencyTTCThreshold a colav:Concept ;
     colav:rel_regulates colav:AvoidanceDecision,
         colav:CollisionThreatAssessment ;
     rdfs:comment "Нормативное правило: при минимальном времени до столкновения менее 2 секунд выдаётся команда торможения."@ru .
-
-colav:FarnebackAlgorithm a colav:Concept ;
-    rdfs:label "Алгоритм Фарнебека (CUDA)"@ru ;
-    colav:createdAt "2026-12-03"^^xsd:date ;
-    colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
-    colav:rel_creates colav:OpticalFlowField ;
-    colav:rel_hasMetric colav:FPSMetric ;
-    colav:rel_instanceOf colav:OpticalFlowModule ;
-    rdfs:comment "Конкретная реализация плотного оптического потока методом полиномиального расширения на графическом ускорителе."@ru .
 
 colav:FlightController a colav:Concept ;
     rdfs:label "Полётный контроллер"@ru ;
@@ -274,16 +293,6 @@ colav:ROS2AndMAVLink a colav:Concept ;
         colav:MetricsPacketJSON ;
     rdfs:comment "Внешние интерфейсы публикации топиков угроз и передачи команд торможения полётному контроллеру."@ru .
 
-colav:SemanticDetectorModule a colav:Concept ;
-    rdfs:label "Модуль семантической сегментации (detector.py)"@ru ;
-    colav:createdAt "2026-12-03"^^xsd:date ;
-    colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
-    colav:rel_automates colav:SemanticDetection ;
-    colav:rel_creates colav:SemanticMask ;
-    colav:rel_partOf colav:COLAVSubsystem ;
-    rdfs:comment "Компонент инференса нейросети YOLOv8n-seg для выделения масок известных объектов."@ru .
-
 colav:EgoMotionCompensation a colav:Concept ;
     rdfs:label "Компенсация собственного движения (Ego-motion)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
@@ -317,6 +326,16 @@ colav:RealtimeRegulation a colav:Concept ;
         colav:OpticalFlowModule,
         colav:SemanticDetectorModule ;
     rdfs:comment "Требования к быстродействию: критически >= 15 FPS (<= 60 мс), целевой уровень > 30 FPS (< 33 мс)."@ru .
+
+colav:SemanticDetectorModule a colav:Concept ;
+    rdfs:label "Модуль семантической сегментации (detector.py)"@ru ;
+    colav:createdAt "2026-12-03"^^xsd:date ;
+    colav:inGroup colav:SystemModuleGroup ;
+    colav:modifiedBy "developer"@ru ;
+    colav:rel_automates colav:SemanticDetection ;
+    colav:rel_creates colav:SemanticMask ;
+    colav:rel_partOf colav:COLAVSubsystem ;
+    rdfs:comment "Компонент инференса нейросети YOLOv8n-seg для выделения масок известных объектов."@ru .
 
 colav:BenchVerification a colav:Concept ;
     rdfs:label "Стендовая верификация конвейера"@ru ;
@@ -434,14 +453,6 @@ colav:PhysicalObject a colav:Concept ;
     colav:rel_observedIn colav:VideoStream ;
     rdfs:comment "Базовая материальная сущность в составе комплекса БВС или окружающей среды."@ru .
 
-colav:SemanticMask a colav:Concept ;
-    rdfs:label "Маска семантических объектов"@ru ;
-    colav:createdAt "2026-12-03"^^xsd:date ;
-    colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
-    colav:rel_partOf colav:DangerMask ;
-    rdfs:comment "Бинарная маска пикселей, отнесённых детектором YOLO к известным классам препятствий."@ru .
-
 colav:SmallUAV a colav:Concept ;
     rdfs:label "БВС малого класса"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
@@ -466,6 +477,14 @@ colav:RecallMetric a colav:Concept ;
     colav:modifiedBy "developer"@ru ;
     colav:rel_isA colav:FlightSafetyGoal ;
     rdfs:comment "Приоритетный показатель качества: доля своевременно выявленных реальных препятствий."@ru .
+
+colav:SemanticMask a colav:Concept ;
+    rdfs:label "Маска семантических объектов"@ru ;
+    colav:createdAt "2026-12-03"^^xsd:date ;
+    colav:inGroup colav:InfoObjectGroup ;
+    colav:modifiedBy "developer"@ru ;
+    colav:rel_partOf colav:DangerMask ;
+    rdfs:comment "Бинарная маска пикселей, отнесённых детектором YOLO к известным классам препятствий."@ru .
 
 colav:DangerMask a colav:Concept ;
     rdfs:label "Маска опасного движения"@ru ;
@@ -516,6 +535,14 @@ colav:LatencyMetric a colav:Concept ;
     colav:rel_hasValue colav:RealtimeRegulation ;
     rdfs:comment "Время обработки одного кадра конвейером в миллисекундах (критически <= 60 мс, цель < 33 мс)."@ru .
 
+colav:FPSMetric a colav:Concept ;
+    rdfs:label "Частота обработки (FPS)"@ru ;
+    colav:createdAt "2026-12-03"^^xsd:date ;
+    colav:inGroup colav:GoalMetricGroup ;
+    colav:modifiedBy "developer"@ru ;
+    colav:rel_hasValue colav:RealtimeRegulation ;
+    rdfs:comment "Число кадров видеопотока, обрабатываемых подсистемой за одну секунду (цель > 30 кадр/с)."@ru .
+
 colav:MetricsPacketJSON a colav:Concept ;
     rdfs:label "Пакет метрик JSON"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
@@ -525,14 +552,6 @@ colav:MetricsPacketJSON a colav:Concept ;
         colav:LatencyMetric,
         colav:TTCMetric ;
     rdfs:comment "Выходной отчёт конвейера: FPS, задержка, координаты FOE, риски по секторам, минимальный TTC."@ru .
-
-colav:FPSMetric a colav:Concept ;
-    rdfs:label "Частота обработки (FPS)"@ru ;
-    colav:createdAt "2026-12-03"^^xsd:date ;
-    colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
-    colav:rel_hasValue colav:RealtimeRegulation ;
-    rdfs:comment "Число кадров видеопотока, обрабатываемых подсистемой за одну секунду (цель > 30 кадр/с)."@ru .
 
 colav:AutonomousFlight a colav:Concept ;
     rdfs:label "Автономный полёт БВС"@ru ;

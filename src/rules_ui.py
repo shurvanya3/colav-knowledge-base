@@ -1,4 +1,4 @@
-"""Экран Streamlit «Правила и вывод» (КТ4)."""
+"""Экран Streamlit «Правила и вывод»."""
 from __future__ import annotations
 
 import streamlit as st
@@ -10,14 +10,14 @@ from rule_engine import RuleEngine
 def render_rules_tab(store: KnowledgeBaseStore, rule_engine: RuleEngine) -> None:
     with st.expander("Как пользоваться этой вкладкой", expanded=False):
         st.markdown(
-            "База из 21 правила вида «Если условие, то действие». Прямой вывод сам прогоняет правила "
+            "База правил вида «Если условие, то действие». Прямой вывод сам прогоняет правила "
             "по текущим фактам и выдаёт итоговую команду. Обратный вывод работает от цели: вы задаёте "
             "гипотезу (например, «нужно ли экстренно тормозить»), а система проверяет её и спрашивает "
             "недостающие параметры."
         )
     st.subheader("База продукционных правил и механизм вывода")
     rules = rule_engine.load_rules()
-    st.caption(f"Загружено правил из `kb/rules.ttl`: **{len(rules)}** (цель ≥ 20)")
+    st.caption(f"Загружено правил из `kb/rules.ttl`: **{len(rules)}**")
 
     with st.expander("Таблица продукционных правил <i, Q, P, A → B, N>", expanded=False):
         rows = [
@@ -145,19 +145,151 @@ def render_rules_tab(store: KnowledgeBaseStore, rule_engine: RuleEngine) -> None
                     )
 
     st.divider()
-    with st.expander("Добавить новое продукционное правило (КТ5)", expanded=False):
+    with st.expander("Добавить новое продукционное правило", expanded=False):
+        if "kt5_rule_sparql" not in st.session_state:
+            st.session_state["kt5_rule_sparql"] = (
+                "INSERT { ?obs colav:slotSafetyMode \"LOW_VISIBILITY_GUARD\" . }\n"
+                "WHERE { ?obs a colav:ObstacleObservationFrame ; colav:slotRiskLevel \"CRITICAL\" . }"
+            )
+
+        # Панель быстрой вставки SPARQL из текущей БЗ
+        st.caption("Конструктор запроса SPARQL (вставка сразу в нужный блок INSERT / WHERE):")
+
+        def _insert_into_block(query: str, block_kw: str, snippet: str, at_start: bool = False) -> str:
+            """Вставляет фрагмент внутрь блока INSERT { ... } или WHERE { ... }."""
+            upper = query.upper()
+            idx = upper.find(block_kw)
+            if idx == -1:
+                return f"{query.rstrip()}\n{snippet}"
+            open_b = query.find("{", idx)
+            if open_b == -1:
+                return f"{query.rstrip()}\n{snippet}"
+            depth = 0
+            close_b = -1
+            for pos in range(open_b, len(query)):
+                if query[pos] == "{":
+                    depth += 1
+                elif query[pos] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        close_b = pos
+                        break
+            if close_b == -1:
+                return f"{query.rstrip()}\n{snippet}"
+            if at_start:
+                return query[: open_b + 1] + f" {snippet} " + query[open_b + 1 :].lstrip()
+            before = query[:close_b].rstrip()
+            sep = " " if before.endswith((".", ";", "{")) else " . "
+            return before + sep + snippet + " " + query[close_b:]
+
+        sparql_templates = {
+            "Если число больше порога (например, задержка > 60 мс)": (
+                "INSERT { ?x colav:slotFsmState \"DEGRADED_HUD\" . }\n"
+                "WHERE { ?x colav:slotLatencyMs ?lat . FILTER(?lat > 60.0) }"
+            ),
+            "Если число меньше порога (например, TTC < 1.5 с)": (
+                "INSERT { ?x colav:slotThreatGrade \"CRITICAL\" . }\n"
+                "WHERE { ?x colav:slotTtcSec ?ttc . FILTER(?ttc < 1.5) }"
+            ),
+            "Если значение слота равно заданному (например, риск = CRITICAL)": (
+                "INSERT { ?x colav:slotSafetyMode \"LOW_VISIBILITY_GUARD\" . }\n"
+                "WHERE { ?x a colav:ObstacleObservationFrame ; colav:slotRiskLevel \"CRITICAL\" . }"
+            ),
+            "Если выполнены два условия сразу (И / &&)": (
+                "INSERT { ?x colav:slotManeuverCmd \"HOVER_BRAKE\" . }\n"
+                "WHERE { ?x colav:slotTtcSec ?ttc ; colav:slotMambaProb ?p . FILTER(?ttc < 1.5 && ?p > 0.7) }"
+            ),
+            "Если выполнено одно из двух условий (ИЛИ / ||)": (
+                "INSERT { ?x colav:slotOperatorAlertRequired true . }\n"
+                "WHERE { ?x colav:slotLatencyMs ?lat ; colav:slotTextureScore ?tex . FILTER(?lat > 60.0 || ?tex < 0.2) }"
+            ),
+            "Если у объекта отсутствует свойство (FILTER NOT EXISTS)": (
+                "INSERT { ?x colav:slotStatus \"fallback\" . }\n"
+                "WHERE { ?x a colav:SoftwareModuleFrame . FILTER NOT EXISTS { ?x colav:slotLatencyMs ?lat } }"
+            ),
+        }
+
+        frame_engine = st.session_state.get("frame_engine")
+        slot_options: dict[str, str] = {}
+        class_options: dict[str, str] = {}
+        if frame_engine:
+            for p in frame_engine.list_prototypes():
+                class_options[f"{p['label']} (colav:{p['id']})"] = f"colav:{p['id']}"
+            from rdflib import OWL, RDF, RDFS
+            for g_name in ("frames", "vocab"):
+                g = store.graph(g_name)
+                for prop_type in (OWL.DatatypeProperty, OWL.ObjectProperty):
+                    for s in g.subjects(RDF.type, prop_type):
+                        s_str = str(s)
+                        if "#" in s_str:
+                            local = s_str.split("#")[-1]
+                            lbl = str(g.value(s, RDFS.label) or local)
+                            slot_options[f"{lbl} (colav:{local})"] = f"colav:{local}"
+        if not slot_options:
+            slot_options = {
+                "Задержка обработки (colav:slotLatencyMs)": "colav:slotLatencyMs",
+                "Состояние тревоги (colav:slotFsmState)": "colav:slotFsmState",
+                "Команда манёвра (colav:slotManeuverCmd)": "colav:slotManeuverCmd",
+                "Время до столкновения (colav:slotTtcSec)": "colav:slotTtcSec",
+                "Уровень риска (colav:slotRiskLevel)": "colav:slotRiskLevel",
+            }
+        if not class_options:
+            class_options = {
+                "Наблюдение препятствия (colav:ObstacleObservationFrame)": "colav:ObstacleObservationFrame",
+                "Программный модуль (colav:SoftwareModuleFrame)": "colav:SoftwareModuleFrame",
+            }
+
+        h1, h2, h3 = st.columns(3)
+        with h1:
+            sel_tpl = st.selectbox("Шаблон правила", list(sparql_templates.keys()), key="sparql_tpl_sel")
+            if st.button("Заменить на шаблон", width="stretch", key="btn_ins_tpl"):
+                st.session_state["kt5_rule_sparql"] = sparql_templates[sel_tpl]
+                st.rerun()
+        with h2:
+            sel_slot = st.selectbox("Слоты БЗ", list(slot_options.keys()), key="sparql_slot_sel")
+            sc1, sc2 = st.columns(2)
+            if sc1.button("В INSERT", width="stretch", key="btn_ins_slot_insert"):
+                st.session_state["kt5_rule_sparql"] = _insert_into_block(
+                    st.session_state["kt5_rule_sparql"],
+                    "INSERT",
+                    f'?x {slot_options[sel_slot]} "VALUE" .',
+                )
+                st.rerun()
+            if sc2.button("В WHERE", width="stretch", key="btn_ins_slot_where"):
+                st.session_state["kt5_rule_sparql"] = _insert_into_block(
+                    st.session_state["kt5_rule_sparql"],
+                    "WHERE",
+                    f"?x {slot_options[sel_slot]} ?val .",
+                )
+                st.rerun()
+        with h3:
+            sel_cls = st.selectbox("Классы фреймов", list(class_options.keys()), key="sparql_cls_sel")
+            if st.button("В WHERE (тип)", width="stretch", key="btn_ins_cls"):
+                st.session_state["kt5_rule_sparql"] = _insert_into_block(
+                    st.session_state["kt5_rule_sparql"],
+                    "WHERE",
+                    f"?x a {class_options[sel_cls]} .",
+                    at_start=True,
+                )
+                st.rerun()
+
         with st.form("kt5_add_rule_form"):
-            r_id = st.text_input("Идентификатор правила (например, R21)", value="R21")
+            r_id = st.text_input("Идентификатор правила (например, R22)", value="R22")
             r_label = st.text_input("Название правила", value="Предупреждение при низкой освещённости")
             r_scope = st.text_input("Сфера применения (Q)", value="Наблюдение препятствия")
             r_pre = st.text_input("Условие применимости (P)", value="Высокий риск и низкая видимость")
             r_sparql = st.text_area(
                 "Ядро SPARQL Update (A → B)",
-                value="INSERT { ?obs colav:slotSafetyMode \"LOW_VISIBILITY_GUARD\" . }\nWHERE { ?obs a colav:ObstacleObservationFrame ; colav:slotRiskLevel \"CRITICAL\" . }",
+                key="kt5_rule_sparql",
                 height=110,
             )
             r_post = st.text_input("Постусловие (N)", value="Активация защитного режима")
-            r_prio = st.number_input("Приоритет", min_value=1, max_value=200, value=85)
+            r_prio = st.number_input(
+                "Приоритет (1 — низший, 100 — высокий/критический, 200 — максимальный; при конфликте побеждает правило с большим значением)",
+                min_value=1,
+                max_value=200,
+                value=85,
+            )
             submitted_rule = st.form_submit_button("Проверить синтаксис, конфликты и добавить правило")
             if submitted_rule:
                 pipeline = st.session_state.get("rebuild_pipeline")

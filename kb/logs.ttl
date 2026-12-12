@@ -3,64 +3,68 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 colav:LogEvent_0001 a colav:ChangeEvent ;
-    rdfs:label "Добавлена вершина сети: Понятие «Тестовое понятие» (Физические объекты)"@ru ;
+    rdfs:label "Удалена вершина сети: Понятие «Тестовое понятие» (каскадно удалено связей: 1)"@ru ;
     colav:logOrder 1 ;
-    colav:payloadJson "{\"id\": 1, \"timestamp\": \"2026-12-14T18:22:03+03:00\", \"action_type\": \"Добавлена вершина сети\", \"summary\": \"Понятие «Тестовое понятие» (Физические объекты)\", \"added_triples\": [\"colav:TestovoePonyatie rdf:type colav:Concept\", \"colav:TestovoePonyatie rdfs:label 'Тестовое понятие'\", \"colav:TestovoePonyatie colav:inGroup colav:PhysicalObjectGroup\", \"colav:TestovoePonyatie colav:createdAt '2026-12-14'\", \"colav:TestovoePonyatie colav:modifiedBy 'student'\", \"colav:TestovoePonyatie rdfs:comment 'Определение своими словами'\"], \"removed_triples\": [], \"validation\": \"Словарь групп: пройдено, дубликатов нет\", \"suggestion\": \"Рекомендуется создать соответствующий фрейм для «Тестовое понятие» (модуль фреймов — КТ3).\", \"saved_file\": \"semnet.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:22:03+03:00" .
+    colav:payloadJson "{\"id\": 1, \"timestamp\": \"2026-12-14T23:35:30+03:00\", \"action_type\": \"Удалена вершина сети\", \"summary\": \"Понятие «Тестовое понятие» (каскадно удалено связей: 1)\", \"added_triples\": [], \"removed_triples\": [\"colav:TestovoePonyatie rdf:type colav:Concept\", \"colav:TestovoePonyatie rdfs:label 'Тестовое понятие'\", \"colav:TestovoePonyatie colav:createdAt '2026-12-14'\", \"colav:TestovoePonyatie colav:inGroup colav:PhysicalObjectGroup\", \"colav:TestovoePonyatie colav:modifiedBy 'user'\", \"colav:TestovoePonyatie colav:rel_partOf colav:FarnebackAlgorithm\", \"colav:TestovoePonyatie rdfs:comment 'Определение своими словами'\"], \"validation\": \"Каскадное удаление связей выполнено\", \"suggestion\": \"Проверьте отсутствие висячих ссылок в остальных моделях.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T23:35:30+03:00" .
 
 colav:LogEvent_0002 a colav:ChangeEvent ;
-    rdfs:label "Отклонена связь сети: Попытка добавить недопустимую связь"@ru ;
+    rdfs:label "Добавлена вершина сети: Понятие «Детектор YOLOE» (Система, модули, внешние системы)"@ru ;
     colav:logOrder 2 ;
-    colav:payloadJson "{\"id\": 2, \"timestamp\": \"2026-12-14T18:22:31+03:00\", \"action_type\": \"Отклонена связь сети\", \"summary\": \"Попытка добавить недопустимую связь\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"ОШИБКА: Нарушение области значений для «имеет показатель»: группа «Система, модули, внешние системы» недопустима справа (разрешены: Цели и показатели).\", \"suggestion\": \"Исправьте тип отношения или выберите понятия допустимых групп.\", \"saved_file\": \"не сохранялось\"}" ;
-    colav:timestamp "2026-12-14T18:22:31+03:00" .
+    colav:payloadJson "{\"id\": 2, \"timestamp\": \"2026-12-14T23:47:14+03:00\", \"action_type\": \"Добавлена вершина сети\", \"summary\": \"Понятие «Детектор YOLOE» (Система, модули, внешние системы)\", \"added_triples\": [\"colav:DetektorYoloe rdf:type colav:Concept\", \"colav:DetektorYoloe rdfs:label 'Детектор YOLOE'\", \"colav:DetektorYoloe colav:inGroup colav:SystemModuleGroup\", \"colav:DetektorYoloe colav:createdAt '2026-12-14'\", \"colav:DetektorYoloe colav:modifiedBy 'student'\", \"colav:DetektorYoloe rdfs:comment 'Модуль семантической детекции/сегментации с поддержкой текстовых промптов и prompt-free режима.'\"], \"removed_triples\": [], \"validation\": \"Словарь групп: пройдено, дубликатов нет\", \"suggestion\": \"Рекомендуется создать соответствующий фрейм для «Детектор YOLOE».\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T23:47:14+03:00" .
 
 colav:LogEvent_0003 a colav:ChangeEvent ;
-    rdfs:label "Добавлена связь сети: Тестовое понятие — входит в → Алгоритм Фарнебека (CUDA)"@ru ;
+    rdfs:label "Добавлена связь сети: Детектор YOLOE — является → Модуль семантической сегментации (detector.py)"@ru ;
     colav:logOrder 3 ;
-    colav:payloadJson "{\"id\": 3, \"timestamp\": \"2026-12-14T18:22:46+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Тестовое понятие — входит в → Алгоритм Фарнебека (CUDA)\", \"added_triples\": [\"colav:TestovoePonyatie colav:rel_partOf colav:FarnebackAlgorithm\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:22:46+03:00" .
+    colav:payloadJson "{\"id\": 3, \"timestamp\": \"2026-12-14T23:52:03+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Детектор YOLOE — является → Модуль семантической сегментации (detector.py)\", \"added_triples\": [\"colav:DetektorYoloe colav:rel_isA colav:SemanticDetectorModule\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T23:52:03+03:00" .
 
 colav:LogEvent_0004 a colav:ChangeEvent ;
-    rdfs:label "Прямой вывод (КТ4): Сработало правил: 7, конфликтов: 0"@ru ;
+    rdfs:label "Добавлена связь сети: Детектор YOLOE — формирует → Маска семантических объектов"@ru ;
     colav:logOrder 4 ;
-    colav:payloadJson "{\"id\": 4, \"timestamp\": \"2026-12-14T18:27:18+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 7, конфликтов: 0\", \"added_triples\": [\"colav:InstTelemetryLowTexture colav:slotEgoMotionFallback 'true'\", \"colav:InstTelemetryLowTexture colav:slotSafetyMode 'HOVER_BRAKE_FAILSAFE'\", \"colav:InstTelemetryLowTexture colav:slotOperatorAlertRequired 'true'\", \"colav:InstObsTree colav:slotThreatGrade 'CRITICAL'\", \"colav:InstObsWire colav:slotThreatGrade 'CRITICAL'\", \"colav:InstObsTree colav:slotFsmState 'ALERT_WARNING'\", \"colav:ScenarioObs_20261214152711683828 colav:slotFlowMethod 'DENSE_DIS_FLOW'\", \"colav:InstObsBuilding colav:slotSafeDistanceOk 'true'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:18+03:00" .
+    colav:payloadJson "{\"id\": 4, \"timestamp\": \"2026-12-14T23:54:56+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Детектор YOLOE — формирует → Маска семантических объектов\", \"added_triples\": [\"colav:DetektorYoloe colav:rel_creates colav:SemanticMask\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-14T23:54:56+03:00" .
 
 colav:LogEvent_0005 a colav:ChangeEvent ;
-    rdfs:label "Исполнение сценария (КТ4): Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы"@ru ;
+    rdfs:label "Добавлена вершина сети: Понятие «Классификатор СfC» (Система, модули, внешние системы)"@ru ;
     colav:logOrder 5 ;
-    colav:payloadJson "{\"id\": 5, \"timestamp\": \"2026-12-14T18:27:18+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:18+03:00" .
+    colav:payloadJson "{\"id\": 5, \"timestamp\": \"2026-12-15T00:26:44+03:00\", \"action_type\": \"Добавлена вершина сети\", \"summary\": \"Понятие «Классификатор СfC» (Система, модули, внешние системы)\", \"added_triples\": [\"colav:KlassifikatorSfc rdf:type colav:Concept\", \"colav:KlassifikatorSfc rdfs:label 'Классификатор СfC'\", \"colav:KlassifikatorSfc colav:inGroup colav:SystemModuleGroup\", \"colav:KlassifikatorSfc colav:createdAt '2026-12-15'\", \"colav:KlassifikatorSfc colav:modifiedBy 'student'\", \"colav:KlassifikatorSfc rdfs:comment 'Одна из альтернативных временных моделей \\\"Closed-form Continious-time\\\". Учитывает dt и поддерживает экспорт в ONNX.'\"], \"removed_triples\": [], \"validation\": \"Словарь групп: пройдено, дубликатов нет\", \"suggestion\": \"Рекомендуется создать соответствующий фрейм для «Классификатор СfC».\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:26:44+03:00" .
 
 colav:LogEvent_0006 a colav:ChangeEvent ;
-    rdfs:label "Прямой вывод (КТ4): Сработало правил: 3, конфликтов: 0"@ru ;
+    rdfs:label "Добавлена связь сети: Классификатор СfC — входит в → Подсистема COLAV"@ru ;
     colav:logOrder 6 ;
-    colav:payloadJson "{\"id\": 6, \"timestamp\": \"2026-12-14T18:27:29+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 3, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261214152711683828 colav:slotThreatGrade 'CRITICAL'\", \"colav:ScenarioObs_20261214152711683828 colav:slotFsmState 'ALERT_CRITICAL'\", \"colav:ScenarioObs_20261214152711683828 colav:slotManeuverCmd 'HOVER_BRAKE'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:29+03:00" .
+    colav:payloadJson "{\"id\": 6, \"timestamp\": \"2026-12-15T00:27:52+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Классификатор СfC — входит в → Подсистема COLAV\", \"added_triples\": [\"colav:KlassifikatorSfc colav:rel_partOf colav:COLAVSubsystem\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:27:52+03:00" .
 
 colav:LogEvent_0007 a colav:ChangeEvent ;
-    rdfs:label "Исполнение сценария (КТ4): Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров"@ru ;
+    rdfs:label "Добавлена связь сети: Классификатор СfC — использует → Вектор признаков Mamba"@ru ;
     colav:logOrder 7 ;
-    colav:payloadJson "{\"id\": 7, \"timestamp\": \"2026-12-14T18:27:29+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:29+03:00" .
+    colav:payloadJson "{\"id\": 7, \"timestamp\": \"2026-12-15T00:28:50+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Классификатор СfC — использует → Вектор признаков Mamba\", \"added_triples\": [\"colav:KlassifikatorSfc colav:rel_uses colav:MambaFeatureVector\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:28:50+03:00" .
 
 colav:LogEvent_0008 a colav:ChangeEvent ;
-    rdfs:label "Прямой вывод (КТ4): Сработало правил: 2, конфликтов: 0"@ru ;
+    rdfs:label "Добавлена вершина сети: Понятие «Веб-HUD» (Система, модули, внешние системы)"@ru ;
     colav:logOrder 8 ;
-    colav:payloadJson "{\"id\": 8, \"timestamp\": \"2026-12-14T18:27:36+03:00\", \"action_type\": \"Прямой вывод (КТ4)\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261214152711683828 colav:slotManeuverCmd 'STEER_LEFT'\", \"colav:ScenarioObs_20261214152711683828 colav:slotActuatorMode 'DYNAMIC_EVASION'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:36+03:00" .
+    colav:payloadJson "{\"id\": 8, \"timestamp\": \"2026-12-15T00:31:00+03:00\", \"action_type\": \"Добавлена вершина сети\", \"summary\": \"Понятие «Веб-HUD» (Система, модули, внешние системы)\", \"added_triples\": [\"colav:VebHud rdf:type colav:Concept\", \"colav:VebHud rdfs:label 'Веб-HUD'\", \"colav:VebHud colav:inGroup colav:SystemModuleGroup\", \"colav:VebHud colav:createdAt '2026-12-15'\", \"colav:VebHud colav:modifiedBy 'student'\", \"colav:VebHud rdfs:comment 'Локальный веб-сервер для отображения телеметрии оператору и живой подстройки порогов HybridAlertFSM'\"], \"removed_triples\": [], \"validation\": \"Словарь групп: пройдено, дубликатов нет\", \"suggestion\": \"Рекомендуется создать соответствующий фрейм для «Веб-HUD».\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:31:00+03:00" .
 
 colav:LogEvent_0009 a colav:ChangeEvent ;
-    rdfs:label "Исполнение сценария (КТ4): Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию"@ru ;
+    rdfs:label "Добавлена связь сети: Веб-HUD — входит в → Подсистема COLAV"@ru ;
     colav:logOrder 9 ;
-    colav:payloadJson "{\"id\": 9, \"timestamp\": \"2026-12-14T18:27:36+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:36+03:00" .
+    colav:payloadJson "{\"id\": 9, \"timestamp\": \"2026-12-15T00:31:49+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Веб-HUD — входит в → Подсистема COLAV\", \"added_triples\": [\"colav:VebHud colav:rel_partOf colav:COLAVSubsystem\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:31:49+03:00" .
 
 colav:LogEvent_0010 a colav:ChangeEvent ;
-    rdfs:label "Исполнение сценария (КТ4): Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена"@ru ;
+    rdfs:label "Добавлена связь сети: Веб-HUD — использует → Пакет метрик JSON"@ru ;
     colav:logOrder 10 ;
-    colav:payloadJson "{\"id\": 10, \"timestamp\": \"2026-12-14T18:27:41+03:00\", \"action_type\": \"Исполнение сценария (КТ4)\", \"summary\": \"Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
-    colav:timestamp "2026-12-14T18:27:41+03:00" .
+    colav:payloadJson "{\"id\": 10, \"timestamp\": \"2026-12-15T00:32:07+03:00\", \"action_type\": \"Добавлена связь сети\", \"summary\": \"Веб-HUD — использует → Пакет метрик JSON\", \"added_triples\": [\"colav:VebHud colav:rel_uses colav:MetricsPacketJSON\"], \"removed_triples\": [], \"validation\": \"Словарь отношений: пройдено (группы и ацикличность соблюдены)\", \"suggestion\": \"Проверьте обновлённый граф и наследование свойств в карточке понятия.\", \"saved_file\": \"semnet.ttl\"}" ;
+    colav:timestamp "2026-12-15T00:32:07+03:00" .
 
-<http://colav.org/kb/graph/logs> rdfs:label "Журнал изменений БЗ"@ru .
+colav:LogEvent_0011 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 2, конфликтов: 0"@ru ;
+    colav:logOrder 11 ;
+    colav:payloadJson "{\"id\": 11, \"timestamp\": \"2026-12-15T01:37:50+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotThreatGrade 'CRITICAL'\", \"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotFsmState 'ALERT_WARNING'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T01:37:50+03:00" .
 

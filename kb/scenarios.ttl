@@ -1,95 +1,100 @@
 @prefix colav: <http://colav.org/kb#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-colav:ScenariosGraph rdfs:label "Граф фреймов-сценариев COLAV"@ru .
-
-# Классы сценариев и сцен
-colav:Scenario a owl:Class ;
-    rdfs:label "Фрейм-сценарий"@ru .
-
-colav:Scene a owl:Class ;
-    rdfs:label "Сцена (фрейм-ситуация)"@ru .
+colav:CollisionAvoidanceScenario a colav:Scenario ;
+    rdfs:label "Сценарий обработки угрозы столкновения БВС"@ru ;
+    colav:hasScene colav:Scene_01_Capture,
+        colav:Scene_02_ThreatAssess,
+        colav:Scene_03_CorridorCheck,
+        colav:Scene_04_ExecuteManeuver,
+        colav:Scene_05_NormalCruise,
+        colav:Scene_06_FOE_Failure ;
+    colav:startScene colav:Scene_01_Capture .
 
 colav:ScenarioInstance a owl:Class ;
     rdfs:label "Экземпляр исполнения сценария"@ru .
 
-# Основной сценарий (>= 5 сцен, ветвление по правилу, нетипичная сцена)
-colav:CollisionAvoidanceScenario a colav:Scenario ;
-    rdfs:label "Сценарий обработки угрозы столкновения БВС"@ru ;
-    colav:startScene colav:Scene_01_Capture ;
-    colav:hasScene colav:Scene_01_Capture,
-                   colav:Scene_02_ThreatAssess,
-                   colav:Scene_03_CorridorCheck,
-                   colav:Scene_04_ExecuteManeuver,
-                   colav:Scene_05_NormalCruise,
-                   colav:Scene_06_FOE_Failure .
+colav:ScenariosGraph rdfs:label "Граф фреймов-сценариев COLAV"@ru .
 
-colav:Scene_01_Capture a colav:Scene, colav:SituationFrame ;
+colav:Scenario a owl:Class ;
+    rdfs:label "Фрейм-сценарий"@ru .
+
+colav:Scene_01_Capture a colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 1: Захват кадра и проверка текстуры"@ru ;
-    colav:sceneOrder 1 ;
+    colav:branchCondition "slotFoeValid=false -> Scene_06_FOE_Failure; иначе -> Scene_02_ThreatAssess" ;
+    colav:branchRule colav:Rule_R09 ;
     colav:isAtypical false ;
-    colav:slotPrecondition "Камера активна, поступил очередной кадр" ;
+    colav:nextSceneAlt colav:Scene_06_FOE_Failure ;
+    colav:nextSceneDefault colav:Scene_02_ThreatAssess ;
+    colav:requiredSlots "slotTextureScore,slotLatencyMs" ;
+    colav:sceneOrder 1 ;
     colav:slotAction "Оценка качества текстуры (slotTextureScore) и латентности (slotLatencyMs), запуск правил R06, R09" ;
     colav:slotExpectedResult "Определена достоверность FOE (slotFoeValid) и статус бюджета FPS" ;
-    colav:requiredSlots "slotTextureScore,slotLatencyMs" ;
-    colav:nextSceneDefault colav:Scene_02_ThreatAssess ;
-    colav:branchCondition "slotFoeValid=false -> Scene_06_FOE_Failure; иначе -> Scene_02_ThreatAssess" ;
-    colav:nextSceneAlt colav:Scene_06_FOE_Failure ;
-    colav:branchRule colav:Rule_R09 .
+    colav:slotPrecondition "Камера активна, поступил очередной кадр" .
 
-colav:Scene_02_ThreatAssess a colav:Scene, colav:SituationFrame ;
+colav:Scene_02_ThreatAssess a colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 2: Оценка угрозы столкновения"@ru ;
-    colav:sceneOrder 2 ;
+    colav:branchCondition "slotFsmState=ALERT_CRITICAL -> Scene_03_CorridorCheck; иначе -> Scene_05_NormalCruise" ;
+    colav:branchRule colav:Rule_R02 ;
     colav:isAtypical false ;
-    colav:slotPrecondition "Оценка FOE достоверна (slotFoeValid = true)" ;
+    colav:nextSceneAlt colav:Scene_03_CorridorCheck ;
+    colav:nextSceneDefault colav:Scene_05_NormalCruise ;
+    colav:requiredSlots "slotTtcSec,slotMambaProb" ;
+    colav:sceneOrder 2 ;
     colav:slotAction "Расчёт TTC и вероятности Mamba, запуск демона IF-ADDED и правил R01, R02, R14" ;
     colav:slotExpectedResult "Определён уровень угрозы (slotThreatGrade) и состояние автомата (slotFsmState)" ;
-    colav:requiredSlots "slotTtcSec,slotMambaProb" ;
-    colav:nextSceneDefault colav:Scene_05_NormalCruise ;
-    colav:branchCondition "slotFsmState=ALERT_CRITICAL -> Scene_03_CorridorCheck; иначе -> Scene_05_NormalCruise" ;
-    colav:nextSceneAlt colav:Scene_03_CorridorCheck ;
-    colav:branchRule colav:Rule_R02 .
+    colav:slotPrecondition "Оценка FOE достоверна (slotFoeValid = true)" .
 
-colav:Scene_03_CorridorCheck a colav:Scene, colav:SituationFrame ;
+colav:Scene_03_CorridorCheck a colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 3: Проверка боковых коридоров и выбор манёвра"@ru ;
-    colav:sceneOrder 3 ;
+    colav:branchRule colav:Rule_R05 ;
     colav:isAtypical false ;
-    colav:slotPrecondition "Состояние автомата ALERT_CRITICAL" ;
+    colav:nextSceneDefault colav:Scene_04_ExecuteManeuver ;
+    colav:requiredSlots "slotCorridorLeftClear,slotCorridorRightClear" ;
+    colav:sceneOrder 3 ;
     colav:slotAction "Проверка свободности коридоров (slotCorridorLeftClear, slotCorridorRightClear), разрешение конфликта R03 vs R05" ;
     colav:slotExpectedResult "Выбрана команда манёвра (slotManeuverCmd)" ;
-    colav:requiredSlots "slotCorridorLeftClear,slotCorridorRightClear" ;
-    colav:nextSceneDefault colav:Scene_04_ExecuteManeuver ;
-    colav:branchRule colav:Rule_R05 .
+    colav:slotPrecondition "Состояние автомата ALERT_CRITICAL" .
 
-colav:Scene_04_ExecuteManeuver a colav:Scene, colav:SituationFrame ;
+colav:Scene_04_ExecuteManeuver a colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 4: Исполнение манёвра уклонения / торможения"@ru ;
-    colav:sceneOrder 4 ;
     colav:isAtypical false ;
-    colav:slotPrecondition "Сформирована команда манёвра (slotManeuverCmd)" ;
+    colav:isTerminal true ;
+    colav:requiredSlots "" ;
+    colav:sceneOrder 4 ;
     colav:slotAction "Передача команды внешнему контуру автопилота, активация режима (R04)" ;
     colav:slotExpectedResult "Манёвр выполнен, угроза столкновения парирована" ;
-    colav:requiredSlots "" ;
-    colav:isTerminal true .
+    colav:slotPrecondition "Сформирована команда манёвра (slotManeuverCmd)" .
 
-colav:Scene_05_NormalCruise a colav:Scene, colav:SituationFrame ;
+colav:Scene_05_NormalCruise a colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 5: Штатный полёт по маршруту"@ru ;
-    colav:sceneOrder 5 ;
     colav:isAtypical false ;
-    colav:slotPrecondition "Угроза отсутствует или низкая (NORMAL_CRUISE)" ;
+    colav:isTerminal true ;
+    colav:requiredSlots "" ;
+    colav:sceneOrder 5 ;
     colav:slotAction "Удержание заданного маршрута и контроль SWaP-C" ;
     colav:slotExpectedResult "Штатное продолжение полёта" ;
-    colav:requiredSlots "" ;
-    colav:isTerminal true .
+    colav:slotPrecondition "Угроза отсутствует или низкая (NORMAL_CRUISE)" .
 
-colav:Scene_06_FOE_Failure a colav:Scene, colav:SituationFrame, colav:FOEFailureSituation ;
+colav:Scene_06_FOE_Failure a colav:FOEFailureSituation,
+        colav:Scene,
+        colav:SituationFrame ;
     rdfs:label "Сцена 6 (Нетипичная): Отказ оценки FOE / потеря текстуры"@ru ;
-    colav:sceneOrder 6 ;
     colav:isAtypical true ;
-    colav:slotPrecondition "Деградация текстуры кадра (slotFoeValid = false)" ;
+    colav:isTerminal true ;
+    colav:requiredSlots "" ;
+    colav:sceneOrder 6 ;
     colav:slotAction "Откат ego_motion (R10), переход в HOVER_BRAKE_FAILSAFE (R11) и оповещение оператора (R20)" ;
     colav:slotExpectedResult "БВС переведён в безопасное зависание, оператор оповещён" ;
-    colav:requiredSlots "" ;
-    colav:isTerminal true .
+    colav:slotPrecondition "Деградация текстуры кадра (slotFoeValid = false)" .
+
+colav:Scene a owl:Class ;
+    rdfs:label "Сцена (фрейм-ситуация)"@ru .
+

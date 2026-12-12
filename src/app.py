@@ -1,4 +1,4 @@
-"""Веб-приложение базы знаний COLAV (этап КТ2: Семантическая сеть и RDF-хранилище)."""
+"""Веб-приложение базы знаний COLAV: семантическая сеть и RDF-хранилище."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -318,7 +318,7 @@ def _render_semantic_graph(
 
 
 def _render_concept_card(store: KnowledgeBaseStore, concept_uri: str, labels: Dict[str, str]) -> None:
-    """Отображает карточку понятия (Запрос 1): собственные и унаследованные свойства."""
+    """Отображает карточку понятия: собственные и унаследованные свойства."""
     details = store.get_concept_details(concept_uri)
     if not details:
         st.info("Выберите понятие для просмотра карточки.")
@@ -411,7 +411,7 @@ def _render_concept_card(store: KnowledgeBaseStore, concept_uri: str, labels: Di
             st.session_state["frame_card_select"] = f"{first['label']} ({first['id']})"
             st.info(
                 f"Выбран связанный фрейм: **{first['label']}** (`{first['id']}`). "
-                "Переключитесь на вкладку **«Фреймы (КТ3)»** для просмотра."
+                "Переключитесь на вкладку **«Фреймы»** для просмотра."
             )
         else:
             st.info("Для этого понятия пока нет связанного фрейма (`colav:mapsToConcept`).")
@@ -492,7 +492,7 @@ def _render_edit_forms(store: KnowledgeBaseStore, groups: List[dict], concepts: 
 
 
 def _render_path_search(concepts: List[dict], edges: List[dict]) -> None:
-    """Интерфейс поиска пути BFS и DFS (Запрос 2)."""
+    """Интерфейс поиска пути BFS и DFS."""
     labels_by_uri = {c["uri"]: c["label"] for c in concepts}
     concept_options = {c["label"]: c["uri"] for c in concepts}
     names = list(concept_options.keys())
@@ -570,7 +570,7 @@ def _render_path_search(concepts: List[dict], edges: List[dict]) -> None:
 
 
 def _render_sparql_panel(store: KnowledgeBaseStore) -> None:
-    """Интерфейс выполнения запросов SPARQL (Запрос 3)."""
+    """Интерфейс выполнения запросов SPARQL."""
     preset_name = st.selectbox("Готовый шаблон запроса", options=list(SPARQL_PRESETS.keys()))
     query_text = st.text_area(
         "Текст запроса SPARQL (префиксы colav:, rdf:, rdfs:, owl:, xsd: подключаются автоматически)",
@@ -591,7 +591,7 @@ def _render_sparql_panel(store: KnowledgeBaseStore) -> None:
 
 
 def _render_integrity_and_vocab(store: KnowledgeBaseStore, rel_specs: List[dict], groups: List[dict]) -> None:
-    """Диагностика ошибок сети (Запрос 4) и просмотр словаря отношений."""
+    """Диагностика ошибок сети и просмотр словаря отношений."""
     report = store.check_network_integrity()
     if report["ok"]:
         st.success("Нарушений целостности семантической сети не обнаружено (0 ошибок).")
@@ -642,8 +642,8 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
     all_edges = store.get_edges()
     labels_by_uri = {c["uri"]: c["label"] for c in all_concepts}
 
-    # Блок 1: Фильтры (Запрос 5)
-    with st.expander("Фильтры графа по группам понятий и типам отношений (Запрос 5)", expanded=False):
+    # Блок 1: Фильтры
+    with st.expander("Фильтры графа по группам понятий и типам отношений", expanded=False):
         preset_col1, preset_col2 = st.columns(2)
         if preset_col1.button("Показать только последовательность процессов («предшествует»)"):
             st.session_state["filter_groups"] = ["Бизнес-процессы и операции"]
@@ -736,7 +736,7 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
     if clicked_id and clicked_id in labels_by_uri:
         st.session_state["selected_concept_uri"] = clicked_id
 
-    # Выбор понятия для карточки (Запрос 1)
+    # Выбор понятия для карточки
     st.divider()
     concept_options = {f"{c['label']} ({c['group_label']})": c["uri"] for c in all_concepts}
     uri_to_opt = {v: k for k, v in concept_options.items()}
@@ -760,13 +760,13 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
     with st.expander("Редактирование сети без перезапуска (добавление и удаление)", expanded=False):
         _render_edit_forms(store, groups, all_concepts, rel_specs)
 
-    with st.expander("Поиск связи между двумя понятиями: BFS и DFS (Запрос 2)", expanded=False):
+    with st.expander("Поиск связи между двумя понятиями: BFS и DFS", expanded=False):
         _render_path_search(all_concepts, all_edges)
 
-    with st.expander("Запрос по образцу с переменными на SPARQL (Запрос 3)", expanded=False):
+    with st.expander("Запрос по образцу с переменными на SPARQL", expanded=False):
         _render_sparql_panel(store)
 
-    with st.expander("Проверка сети на ошибки и словарь отношений (Запрос 4)", expanded=False):
+    with st.expander("Проверка сети на ошибки и словарь отношений", expanded=False):
         _render_integrity_and_vocab(store, rel_specs, groups)
 
 
@@ -791,24 +791,40 @@ def main() -> None:
             st.rerun()
 
     m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Понятий (цель ≥ 40)", stats["concepts_count"])
-    m2.metric("Связей (цель ≥ 60)", stats["edges_count"])
-    m3.metric("Типов отношений (цель ≥ 8)", stats["relation_types_count"])
-    m4.metric("Глубина «является» (цель ≥ 3)", stats["is_a_depth"])
+    m1.metric("Понятий", stats["concepts_count"])
+    m2.metric("Связей", stats["edges_count"])
+    m3.metric("Типов отношений", stats["relation_types_count"])
+    m4.metric("Глубина «является»", stats["is_a_depth"])
     m5.metric("Ошибок сети", stats["integrity_errors"])
 
     main_col, side_col = st.columns([0.72, 0.28], gap="medium")
 
     with main_col:
-        tab_semnet, tab_frames, tab_scenarios, tab_rules = st.tabs(
-            [
-                "Семантическая сеть",
-                "Фреймы (КТ3)",
-                "Сценарии (КТ4)",
-                "Правила и вывод (КТ4)",
-            ]
+        st.markdown(
+            """<style>
+            div[data-testid="stButtonGroup"] button {
+                min-height: 2.8rem !important;
+                padding: 0.45rem 0.9rem !important;
+            }
+            div[data-testid="stButtonGroup"] button p {
+                font-size: 1.17rem !important;
+            }
+            </style>""",
+            unsafe_allow_html=True,
         )
-        with tab_semnet:
+        active_tab = (
+            st.segmented_control(
+                "Раздел",
+                options=["Семантическая сеть", "Фреймы", "Сценарии", "Правила и вывод"],
+                default="Семантическая сеть",
+                label_visibility="collapsed",
+                width="stretch",
+                key="active_tab",
+            )
+            or "Семантическая сеть"
+        )
+        st.divider()
+        if active_tab == "Семантическая сеть":
             with st.expander("Как пользоваться этой вкладкой", expanded=False):
                 st.markdown(
                     "Карта связей системы COLAV: модули, датчики, процессы и правила в виде графа. "
@@ -817,16 +833,16 @@ def main() -> None:
                     "находит самый короткий путь) и **DFS** (поиск в глубину, идёт по одной ветке до конца)."
                 )
             _render_semnet_tab(store)
-        with tab_frames:
+        elif active_tab == "Фреймы":
             render_frames_tab(store, frame_engine)
-        with tab_scenarios:
+        elif active_tab == "Сценарии":
             render_scenarios_tab(store, scenario_engine)
-        with tab_rules:
+        elif active_tab == "Правила и вывод":
             render_rules_tab(store, rule_engine)
 
     with side_col:
         _render_change_panel(store, frame_engine, rule_engine, scenario_engine)
-        with st.expander("7-шаговый протокол (КТ5)", expanded=True):
+        with st.expander("Протокол перестроения", expanded=True):
             if pipeline.last_protocol:
                 proto = pipeline.last_protocol
                 st.markdown(f"**{proto.case_name}** — {'OK' if proto.ok else 'Отказ/Ошибка'}")
@@ -839,9 +855,9 @@ def main() -> None:
                     for d in proto.diff_conclusions[:6]:
                         st.code(d, language="text")
             else:
-                st.caption("Выполните действие перестроения (вставка прототипа, правило, удаление), чтобы увидеть 7-шаговый протокол.")
+                st.caption("Выполните действие перестроения (вставка прототипа, правило, удаление), чтобы увидеть протокол перестроения.")
 
-        with st.expander("Соответствие моделей (КТ5)", expanded=False):
+        with st.expander("Соответствие моделей", expanded=False):
             align = pipeline.check_model_alignment()
             st.caption(
                 f"Понятий сети: {align['semnet_concepts_count']} | "
@@ -850,6 +866,151 @@ def main() -> None:
             )
             if align["alignment_table"]:
                 st.dataframe(align["alignment_table"], use_container_width=True, hide_index=True)
+
+        if active_tab == "Семантическая сеть":
+            _render_local_concept_graph(store)
+        elif active_tab == "Фреймы":
+            _render_local_frame_graph(frame_engine)
+
+
+def _render_local_frame_graph(engine: FrameEngine) -> None:
+    """Отрисовывает в правой панели локальный граф прямых связей выбранного фрейма."""
+    sel_id = st.session_state.get("selected_frame_id")
+    sel_uri = st.session_state.get("selected_frame_uri")
+    if not sel_id and not sel_uri:
+        return
+
+    raw_nodes, raw_edges = engine.get_frames_graph_data()
+    nodes_by_id = {n["id"]: n for n in raw_nodes}
+    center_id = sel_id if sel_id in nodes_by_id else (sel_uri if sel_uri in nodes_by_id else None)
+    if not center_id:
+        return
+
+    center = nodes_by_id[center_id]
+    direct_edges = [
+        e for e in raw_edges
+        if e["source"] == center_id or e["target"] == center_id
+    ]
+    neighbor_ids = {center_id}
+    for e in direct_edges:
+        neighbor_ids.add(e["source"])
+        neighbor_ids.add(e["target"])
+
+    color_map = {
+        "prototype": "#3B82F6",
+        "role": "#10B981",
+        "situation": "#EF4444",
+        "instance": "#F59E0B",
+    }
+
+    with st.expander(f"Прямые связи фрейма: {center['label']}", expanded=True):
+        if not direct_edges:
+            st.caption("У выбранного фрейма нет прямых связей.")
+            return
+        nodes = []
+        for nid in neighbor_ids:
+            n = nodes_by_id.get(nid)
+            if not n:
+                continue
+            is_center = nid == center_id
+            color = color_map.get(n["kind"], "#64748B")
+            nodes.append(
+                Node(
+                    id=nid,
+                    label=_wrap_label(n["label"], max_len=16),
+                    shape="box",
+                    color=color,
+                    borderWidth=4 if is_center else 1,
+                    font={"color": "#FFFFFF", "size": 12},
+                )
+            )
+        edges = [
+            Edge(
+                source=e["source"],
+                target=e["target"],
+                label=e["label"],
+                color="#94A3B8",
+                font={"color": "#CBD5E1", "size": 10, "strokeWidth": 0},
+            )
+            for e in direct_edges
+        ]
+        cfg = Config(width="100%", height=340, directed=True, physics=True, hierarchical=False)
+        clicked = agraph(nodes=nodes, edges=edges, config=cfg)
+        if clicked and clicked in nodes_by_id and clicked != center_id:
+            n_clicked = nodes_by_id[clicked]
+            st.session_state["frame_card_select"] = f"{n_clicked['label']} ({n_clicked['id']})"
+            st.session_state["selected_frame_id"] = n_clicked["id"]
+            st.rerun()
+
+
+def _render_local_concept_graph(store: KnowledgeBaseStore) -> None:
+    """Отрисовывает в правой панели локальный граф прямых связей выбранного понятия."""
+    selected_uri = st.session_state.get("selected_concept_uri")
+    if not selected_uri:
+        return
+
+    all_concepts = store.get_concepts()
+    concepts_by_uri = {c["uri"]: c for c in all_concepts}
+    if selected_uri not in concepts_by_uri:
+        return
+
+    center = concepts_by_uri[selected_uri]
+    all_edges = store.get_edges()
+    direct_edges = [
+        e for e in all_edges
+        if e["subject"] == selected_uri or e["object"] == selected_uri
+    ]
+
+    neighbor_uris = {selected_uri}
+    for e in direct_edges:
+        neighbor_uris.add(e["subject"])
+        neighbor_uris.add(e["object"])
+
+    with st.expander(f"Прямые связи понятия: {center['label']}", expanded=True):
+        if not direct_edges:
+            st.caption("У выбранного понятия пока нет прямых связей.")
+            return
+
+        nodes = []
+        for uri in neighbor_uris:
+            c = concepts_by_uri.get(uri)
+            if not c:
+                continue
+            is_center = uri == selected_uri
+            shape = "diamond" if c["is_event"] else "box"
+            nodes.append(
+                Node(
+                    id=uri,
+                    label=_wrap_label(c["label"], max_len=16),
+                    shape=shape,
+                    color=c["color"],
+                    borderWidth=4 if is_center else 1,
+                    font={"color": "#FFFFFF", "size": 12},
+                )
+            )
+
+        edges = [
+            Edge(
+                source=e["subject"],
+                target=e["object"],
+                label=e["predicate_label"],
+                color="#94A3B8",
+                font={"color": "#CBD5E1", "size": 10, "strokeWidth": 0},
+            )
+            for e in direct_edges
+        ]
+
+        cfg = Config(
+            width="100%",
+            height=340,
+            directed=True,
+            physics=True,
+            hierarchical=False,
+        )
+        clicked = agraph(nodes=nodes, edges=edges, config=cfg)
+        if clicked and clicked in concepts_by_uri and clicked != selected_uri:
+            st.session_state["selected_concept_uri"] = clicked
+            st.rerun()
 
 
 if __name__ == "__main__":

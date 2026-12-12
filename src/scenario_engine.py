@@ -209,7 +209,7 @@ class ScenarioEngine:
             self.finished = True
 
         self.store._record_change(
-            action_type="Исполнение сценария (КТ4)",
+            action_type="Исполнение сценария",
             summary=f"Шаг {log.step_num}: {scene.label} -> {reason}",
             added_triples=[],
             removed_triples=[],

@@ -23,6 +23,18 @@ colav:InstDetectorNode a colav:DetectorModuleFrame ;
     colav:slotUsesSensor colav:InstCameraFront ;
     colav:updatedBy "kt3-coder" .
 
+colav:InstNablyudeniePrepyatstviyaYoloe a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение препятствия YOLOE"@ru ;
+    colav:createdAt "2026-12-14T22:21:01+00:00"^^xsd:dateTime ;
+    colav:slotEntityId "OBS-YOLOE-01" ;
+    colav:slotFsmState "ALERT_WARNING" ;
+    colav:slotInvTtc 0.8333 ;
+    colav:slotRiskLevel "CRITICAL" ;
+    colav:slotSectorRisk 45.0 ;
+    colav:slotThreatGrade "CRITICAL" ;
+    colav:slotTtcSec 1.2 ;
+    colav:updatedBy "user" .
+
 colav:InstObsBuilding a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение: фасад здания (слева)"@ru ;
     colav:createdAt "2026-12-10T10:07:00+00:00"^^xsd:dateTime ;

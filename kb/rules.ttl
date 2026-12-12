@@ -1,379 +1,374 @@
 @prefix colav: <http://colav.org/kb#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-colav:RulesGraph rdfs:label "Граф продукционных правил COLAV"@ru .
-
-# ==============================================================================
-# Цепочка 1 (глубина 4): Оценка угрозы -> HybridAlertFSM -> CorridorAdvisor -> Привод
-# ==============================================================================
+colav:RuleR22 a colav:ProductionRule ;
+    rdfs:label "Переход HUD в режим degraded при высокой задержке"@ru ;
+    colav:postconditionN "Перевод состояния автомата в DEGRADED_HUD"@ru ;
+    colav:preconditionP "Задержка обработки кадра выше 60 мс"@ru ;
+    colav:priority 90 ;
+    colav:ruleId "R22" ;
+    colav:ruleSource colav:RealtimeRegulation ;
+    colav:scopeQ "HUD и детектор"@ru ;
+    colav:sparqlUpdate """INSERT { ?x colav:slotFsmState "DEGRADED_HUD" . }
+WHERE { ?x colav:slotLatencyMs ?lat . FILTER(?lat > 60.0) }""" ;
+    colav:specificity 3 .
 
 colav:Rule_R01 a colav:ProductionRule ;
-    colav:ruleId "R01" ;
     rdfs:label "R01: Критический порог TTC" ;
-    colav:scopeQ "Наблюдение препятствия (ObstacleObservationFrame)" ;
-    colav:preconditionP "Задан слот slotTtcSec > 0 и < 2.0 с" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotThreatGrade "CRITICAL" . }
-WHERE {
-  ?obs colav:slotTtcSec ?ttc .
-  FILTER(?ttc > 0 && ?ttc < 2.0)
-  FILTER NOT EXISTS { ?obs colav:slotThreatGrade "CRITICAL" . }
-}""" ;
     colav:postconditionN "Установлен уровень угрозы CRITICAL" ;
+    colav:preconditionP "Задан слот slotTtcSec > 0 и < 2.0 с" ;
     colav:priority 85 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
+    colav:ruleId "R01" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Наблюдение препятствия (ObstacleObservationFrame)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotThreatGrade "CRITICAL" . }\r
+WHERE {\r
+  ?obs colav:slotTtcSec ?ttc .\r
+  FILTER(?ttc > 0 && ?ttc < 2.0)\r
+  FILTER NOT EXISTS { ?obs colav:slotThreatGrade "CRITICAL" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R02 a colav:ProductionRule ;
-    colav:ruleId "R02" ;
     rdfs:label "R02: Переход HybridAlertFSM в критическую тревогу" ;
-    colav:scopeQ "Наблюдение препятствия (ObstacleObservationFrame)" ;
-    colav:preconditionP "slotThreatGrade = CRITICAL и вероятность Mamba >= 0.7" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotFsmState "ALERT_CRITICAL" . }
-WHERE {
-  ?obs colav:slotThreatGrade "CRITICAL" ;
-       colav:slotMambaProb ?prob .
-  FILTER(?prob >= 0.7)
-  FILTER NOT EXISTS { ?obs colav:slotFsmState "ALERT_CRITICAL" . }
-}""" ;
     colav:postconditionN "Конечный автомат переведён в состояние ALERT_CRITICAL" ;
+    colav:preconditionP "slotThreatGrade = CRITICAL и вероятность Mamba >= 0.7" ;
     colav:priority 85 ;
-    colav:specificity 2 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
-
-colav:Rule_R03 a colav:ProductionRule ;
-    colav:ruleId "R03" ;
-    rdfs:label "R03: Выбор манёвра уклонения влево" ;
-    colav:scopeQ "Советник коридора (CorridorAdvisor)" ;
-    colav:preconditionP "slotFsmState = ALERT_CRITICAL и левый коридор свободен" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotManeuverCmd "STEER_LEFT" . }
-WHERE {
-  ?obs colav:slotFsmState "ALERT_CRITICAL" ;
-       colav:slotCorridorLeftClear true .
-  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "STEER_LEFT" . }
+    colav:ruleId "R02" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Наблюдение препятствия (ObstacleObservationFrame)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotFsmState "ALERT_CRITICAL" . }\r
+WHERE {\r
+  ?obs colav:slotThreatGrade "CRITICAL" ;\r
+       colav:slotMambaProb ?prob .\r
+  FILTER(?prob >= 0.7)\r
+  FILTER NOT EXISTS { ?obs colav:slotFsmState "ALERT_CRITICAL" . }\r
 }""" ;
-    colav:postconditionN "Выдана команда манёвра STEER_LEFT" ;
-    colav:priority 70 ;
-    colav:specificity 2 ;
-    colav:conflictsWith colav:Rule_R05 ;
-    colav:ruleSource colav:SafeDistanceModel .
+    colav:specificity 2 .
 
 colav:Rule_R04 a colav:ProductionRule ;
-    colav:ruleId "R04" ;
     rdfs:label "R04: Активация динамического уклонения" ;
-    colav:scopeQ "Внешний контур автопилота" ;
-    colav:preconditionP "slotManeuverCmd = STEER_LEFT" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotActuatorMode "DYNAMIC_EVASION" . }
-WHERE {
-  ?obs colav:slotManeuverCmd "STEER_LEFT" .
-  FILTER NOT EXISTS { ?obs colav:slotActuatorMode "DYNAMIC_EVASION" . }
-}""" ;
     colav:postconditionN "Контур управления переведён в режим DYNAMIC_EVASION" ;
+    colav:preconditionP "slotManeuverCmd = STEER_LEFT" ;
     colav:priority 75 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SafeDistanceModel .
-
-# Конфликтующее правило с R03 (при TTC < 1.5 и свободном левом коридоре срабатывают оба)
-colav:Rule_R05 a colav:ProductionRule ;
-    colav:ruleId "R05" ;
-    rdfs:label "R05: Приоритетное экстренное торможение при сверхмалом TTC" ;
-    colav:scopeQ "Советник коридора (CorridorAdvisor)" ;
-    colav:preconditionP "slotFsmState = ALERT_CRITICAL и slotTtcSec < 1.5" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }
-WHERE {
-  ?obs colav:slotFsmState "ALERT_CRITICAL" ;
-       colav:slotTtcSec ?ttc .
-  FILTER(?ttc < 1.5)
-  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }
+    colav:ruleId "R04" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Внешний контур автопилота" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotActuatorMode "DYNAMIC_EVASION" . }\r
+WHERE {\r
+  ?obs colav:slotManeuverCmd "STEER_LEFT" .\r
+  FILTER NOT EXISTS { ?obs colav:slotActuatorMode "DYNAMIC_EVASION" . }\r
 }""" ;
-    colav:postconditionN "Выдана приоритетная команда экстренного торможения HOVER_BRAKE" ;
-    colav:priority 95 ;
-    colav:specificity 3 ;
-    colav:conflictsWith colav:Rule_R03 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
-
-# ==============================================================================
-# Цепочка 2 (глубина 3): Бюджет FPS/латентности -> Оптический поток -> Профилировщик
-# ==============================================================================
+    colav:specificity 1 .
 
 colav:Rule_R06 a colav:ProductionRule ;
-    colav:ruleId "R06" ;
     rdfs:label "R06: Превышение бюджета латентности 33.3 мс" ;
-    colav:scopeQ "Бортовой вычислитель (OnboardComputeFrame)" ;
-    colav:preconditionP "slotLatencyMs > 33.3 мс" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotRealtimeViolation true . }
-WHERE {
-  ?node colav:slotLatencyMs ?lat .
-  FILTER(?lat > 33.3)
-  FILTER NOT EXISTS { ?node colav:slotRealtimeViolation true . }
-}""" ;
     colav:postconditionN "Зафиксировано нарушение регламента реального времени" ;
+    colav:preconditionP "slotLatencyMs > 33.3 мс" ;
     colav:priority 80 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:RealtimeRegulation .
+    colav:ruleId "R06" ;
+    colav:ruleSource colav:RealtimeRegulation ;
+    colav:scopeQ "Бортовой вычислитель (OnboardComputeFrame)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotRealtimeViolation true . }\r
+WHERE {\r
+  ?node colav:slotLatencyMs ?lat .\r
+  FILTER(?lat > 33.3)\r
+  FILTER NOT EXISTS { ?node colav:slotRealtimeViolation true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R07 a colav:ProductionRule ;
-    colav:ruleId "R07" ;
     rdfs:label "R07: Переключение на облегчённый оптический поток" ;
-    colav:scopeQ "Модуль оптического потока (OpticalFlowModuleFrame)" ;
-    colav:preconditionP "slotRealtimeViolation = true" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" . }
-WHERE {
-  ?node colav:slotRealtimeViolation true .
-  FILTER NOT EXISTS { ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" . }
-}""" ;
     colav:postconditionN "Метод потока переключён на разреженный Lucas-Kanade" ;
+    colav:preconditionP "slotRealtimeViolation = true" ;
     colav:priority 78 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:RealtimeRegulation .
+    colav:ruleId "R07" ;
+    colav:ruleSource colav:RealtimeRegulation ;
+    colav:scopeQ "Модуль оптического потока (OpticalFlowModuleFrame)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" . }\r
+WHERE {\r
+  ?node colav:slotRealtimeViolation true .\r
+  FILTER NOT EXISTS { ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R08 a colav:ProductionRule ;
-    colav:ruleId "R08" ;
     rdfs:label "R08: Активация троттлинга бортового профилировщика" ;
-    colav:scopeQ "Бортовой профилировщик SWaP-C" ;
-    colav:preconditionP "slotFlowMethod = LIGHT_LK_SPARSE" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotProfilerMode "THROTTLED_30FPS" . }
-WHERE {
-  ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" .
-  FILTER NOT EXISTS { ?node colav:slotProfilerMode "THROTTLED_30FPS" . }
-}""" ;
     colav:postconditionN "Профилировщик переведён в режим экономии THROTTLED_30FPS" ;
+    colav:preconditionP "slotFlowMethod = LIGHT_LK_SPARSE" ;
     colav:priority 72 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SWaPCLimit .
-
-# ==============================================================================
-# Цепочка 3 (глубина 3): Потеря текстуры / сбой FOE -> Откат ego_motion -> Защитный режим
-# ==============================================================================
+    colav:ruleId "R08" ;
+    colav:ruleSource colav:SWaPCLimit ;
+    colav:scopeQ "Бортовой профилировщик SWaP-C" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotProfilerMode "THROTTLED_30FPS" . }\r
+WHERE {\r
+  ?node colav:slotFlowMethod "LIGHT_LK_SPARSE" .\r
+  FILTER NOT EXISTS { ?node colav:slotProfilerMode "THROTTLED_30FPS" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R09 a colav:ProductionRule ;
-    colav:ruleId "R09" ;
     rdfs:label "R09: Деградация текстуры кадра и потеря FOE" ;
-    colav:scopeQ "Пакет телеметрии и FOE (TelemetryFrame)" ;
-    colav:preconditionP "slotTextureScore < 0.2" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?tel colav:slotFoeValid false . }
-WHERE {
-  ?tel colav:slotTextureScore ?tex .
-  FILTER(?tex < 0.2)
-  FILTER NOT EXISTS { ?tel colav:slotFoeValid false . }
-}""" ;
     colav:postconditionN "Оценка фокуса расширения (FOE) помечена недостоверной" ;
+    colav:preconditionP "slotTextureScore < 0.2" ;
     colav:priority 92 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:RealtimeRegulation .
+    colav:ruleId "R09" ;
+    colav:ruleSource colav:RealtimeRegulation ;
+    colav:scopeQ "Пакет телеметрии и FOE (TelemetryFrame)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?tel colav:slotFoeValid false . }\r
+WHERE {\r
+  ?tel colav:slotTextureScore ?tex .\r
+  FILTER(?tex < 0.2)\r
+  FILTER NOT EXISTS { ?tel colav:slotFoeValid false . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R10 a colav:ProductionRule ;
-    colav:ruleId "R10" ;
     rdfs:label "R10: Откат компенсации собственного движения (ego_motion)" ;
-    colav:scopeQ "Модуль оптического потока" ;
-    colav:preconditionP "slotFoeValid = false" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?tel colav:slotEgoMotionFallback true . }
-WHERE {
-  ?tel colav:slotFoeValid false .
-  FILTER NOT EXISTS { ?tel colav:slotEgoMotionFallback true . }
-}""" ;
     colav:postconditionN "Включён резервный режим без оценки ego_motion" ;
+    colav:preconditionP "slotFoeValid = false" ;
     colav:priority 90 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SafeDistanceModel .
+    colav:ruleId "R10" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Модуль оптического потока" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?tel colav:slotEgoMotionFallback true . }\r
+WHERE {\r
+  ?tel colav:slotFoeValid false .\r
+  FILTER NOT EXISTS { ?tel colav:slotEgoMotionFallback true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R11 a colav:ProductionRule ;
-    colav:ruleId "R11" ;
     rdfs:label "R11: Переход в защитный режим HOVER_BRAKE_FAILSAFE" ;
-    colav:scopeQ "Внешний контур автопилота" ;
-    colav:preconditionP "slotEgoMotionFallback = true" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" . }
-WHERE {
-  ?tel colav:slotEgoMotionFallback true .
-  FILTER NOT EXISTS { ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" . }
-}""" ;
     colav:postconditionN "Активирован защитный режим зависания и торможения" ;
+    colav:preconditionP "slotEgoMotionFallback = true" ;
     colav:priority 95 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
-
-# ==============================================================================
-# Дополнительные правила (R12–R21) для полноты базы знаний (≥ 20 правил)
-# ==============================================================================
+    colav:ruleId "R11" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Внешний контур автопилота" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" . }\r
+WHERE {\r
+  ?tel colav:slotEgoMotionFallback true .\r
+  FILTER NOT EXISTS { ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R12 a colav:ProductionRule ;
-    colav:ruleId "R12" ;
     rdfs:label "R12: Опасная доля препятствия в центре кадра" ;
-    colav:scopeQ "Наблюдение препятствия" ;
-    colav:preconditionP "slotCenterRatio >= 0.15" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotCenterDanger true . }
-WHERE {
-  ?obs colav:slotCenterRatio ?cr .
-  FILTER(?cr >= 0.15)
-  FILTER NOT EXISTS { ?obs colav:slotCenterDanger true . }
-}""" ;
     colav:postconditionN "Зафиксирована опасная занятость центрального сектора" ;
+    colav:preconditionP "slotCenterRatio >= 0.15" ;
     colav:priority 82 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:CenterDangerThreshold .
+    colav:ruleId "R12" ;
+    colav:ruleSource colav:CenterDangerThreshold ;
+    colav:scopeQ "Наблюдение препятствия" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotCenterDanger true . }\r
+WHERE {\r
+  ?obs colav:slotCenterRatio ?cr .\r
+  FILTER(?cr >= 0.15)\r
+  FILTER NOT EXISTS { ?obs colav:slotCenterDanger true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R13 a colav:ProductionRule ;
-    colav:ruleId "R13" ;
     rdfs:label "R13: Предупреждение при высоком риске сектора" ;
-    colav:scopeQ "Наблюдение препятствия" ;
-    colav:preconditionP "slotSectorRisk >= 35.0 и < 50.0" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotFsmState "ALERT_WARNING" . }
-WHERE {
-  ?obs colav:slotSectorRisk ?r .
-  FILTER(?r >= 35.0 && ?r < 50.0)
-  FILTER NOT EXISTS { ?obs colav:slotFsmState "ALERT_WARNING" . }
-}""" ;
     colav:postconditionN "Конечный автомат переведён в состояние ALERT_WARNING" ;
+    colav:preconditionP "slotSectorRisk >= 35.0 и < 50.0" ;
     colav:priority 65 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:CenterDangerThreshold .
+    colav:ruleId "R13" ;
+    colav:ruleSource colav:CenterDangerThreshold ;
+    colav:scopeQ "Наблюдение препятствия" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotFsmState "ALERT_WARNING" . }\r
+WHERE {\r
+  ?obs colav:slotSectorRisk ?r .\r
+  FILTER(?r >= 35.0 && ?r < 50.0)\r
+  FILTER NOT EXISTS { ?obs colav:slotFsmState "ALERT_WARNING" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R14 a colav:ProductionRule ;
-    colav:ruleId "R14" ;
     rdfs:label "R14: Штатный полёт при низком риске" ;
-    colav:scopeQ "Наблюдение препятствия" ;
-    colav:preconditionP "slotTtcSec >= 3.5 и slotCenterRatio < 0.15" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotFsmState "NORMAL_CRUISE" . }
-WHERE {
-  ?obs colav:slotTtcSec ?ttc ;
-       colav:slotCenterRatio ?cr .
-  FILTER(?ttc >= 3.5 && ?cr < 0.15)
-  FILTER NOT EXISTS { ?obs colav:slotFsmState "NORMAL_CRUISE" . }
-}""" ;
     colav:postconditionN "Подтверждён штатный режим полёта NORMAL_CRUISE" ;
+    colav:preconditionP "slotTtcSec >= 3.5 и slotCenterRatio < 0.15" ;
     colav:priority 50 ;
-    colav:specificity 2 ;
-    colav:ruleSource colav:SafeDistanceModel .
+    colav:ruleId "R14" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Наблюдение препятствия" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotFsmState "NORMAL_CRUISE" . }\r
+WHERE {\r
+  ?obs colav:slotTtcSec ?ttc ;\r
+       colav:slotCenterRatio ?cr .\r
+  FILTER(?ttc >= 3.5 && ?cr < 0.15)\r
+  FILTER NOT EXISTS { ?obs colav:slotFsmState "NORMAL_CRUISE" . }\r
+}""" ;
+    colav:specificity 2 .
 
 colav:Rule_R15 a colav:ProductionRule ;
-    colav:ruleId "R15" ;
     rdfs:label "R15: Уклонение вправо при занятом левом коридоре" ;
-    colav:scopeQ "Советник коридора" ;
-    colav:preconditionP "slotFsmState = ALERT_CRITICAL, левый занят, правый свободен" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotManeuverCmd "STEER_RIGHT" . }
-WHERE {
-  ?obs colav:slotFsmState "ALERT_CRITICAL" ;
-       colav:slotCorridorLeftClear false ;
-       colav:slotCorridorRightClear true .
-  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "STEER_RIGHT" . }
-}""" ;
     colav:postconditionN "Выдана команда манёвра STEER_RIGHT" ;
+    colav:preconditionP "slotFsmState = ALERT_CRITICAL, левый занят, правый свободен" ;
     colav:priority 70 ;
-    colav:specificity 3 ;
-    colav:ruleSource colav:SafeDistanceModel .
+    colav:ruleId "R15" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Советник коридора" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotManeuverCmd "STEER_RIGHT" . }\r
+WHERE {\r
+  ?obs colav:slotFsmState "ALERT_CRITICAL" ;\r
+       colav:slotCorridorLeftClear false ;\r
+       colav:slotCorridorRightClear true .\r
+  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "STEER_RIGHT" . }\r
+}""" ;
+    colav:specificity 3 .
 
 colav:Rule_R16 a colav:ProductionRule ;
-    colav:ruleId "R16" ;
     rdfs:label "R16: Экстренное торможение при блокировке обоих коридоров" ;
-    colav:scopeQ "Советник коридора" ;
-    colav:preconditionP "slotFsmState = ALERT_CRITICAL и оба коридора заняты" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }
-WHERE {
-  ?obs colav:slotFsmState "ALERT_CRITICAL" ;
-       colav:slotCorridorLeftClear false ;
-       colav:slotCorridorRightClear false .
-  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }
-}""" ;
     colav:postconditionN "Выдана команда HOVER_BRAKE из-за отсутствия боковых коридоров" ;
+    colav:preconditionP "slotFsmState = ALERT_CRITICAL и оба коридора заняты" ;
     colav:priority 90 ;
-    colav:specificity 3 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
+    colav:ruleId "R16" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Советник коридора" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }\r
+WHERE {\r
+  ?obs colav:slotFsmState "ALERT_CRITICAL" ;\r
+       colav:slotCorridorLeftClear false ;\r
+       colav:slotCorridorRightClear false .\r
+  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }\r
+}""" ;
+    colav:specificity 3 .
 
 colav:Rule_R17 a colav:ProductionRule ;
-    colav:ruleId "R17" ;
     rdfs:label "R17: Превышение теплового/энергетического бюджета SWaP-C" ;
-    colav:scopeQ "Бортовой вычислитель" ;
-    colav:preconditionP "slotPowerWatt > 15.0 Вт" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotSwapcOverload true . }
-WHERE {
-  ?node colav:slotPowerWatt ?pw .
-  FILTER(?pw > 15.0)
-  FILTER NOT EXISTS { ?node colav:slotSwapcOverload true . }
-}""" ;
     colav:postconditionN "Зафиксировано превышение энергобюджета SWaP-C" ;
+    colav:preconditionP "slotPowerWatt > 15.0 Вт" ;
     colav:priority 76 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SWaPCLimit .
+    colav:ruleId "R17" ;
+    colav:ruleSource colav:SWaPCLimit ;
+    colav:scopeQ "Бортовой вычислитель" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotSwapcOverload true . }\r
+WHERE {\r
+  ?node colav:slotPowerWatt ?pw .\r
+  FILTER(?pw > 15.0)\r
+  FILTER NOT EXISTS { ?node colav:slotSwapcOverload true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R18 a colav:ProductionRule ;
-    colav:ruleId "R18" ;
     rdfs:label "R18: Снижение разрешения кадра при перегрузке SWaP-C" ;
-    colav:scopeQ "Монокулярная курсовая камера" ;
-    colav:preconditionP "slotSwapcOverload = true" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotTargetResolution "640x360" . }
-WHERE {
-  ?node colav:slotSwapcOverload true .
-  FILTER NOT EXISTS { ?node colav:slotTargetResolution "640x360" . }
-}""" ;
     colav:postconditionN "Установлено пониженное разрешение 640x360" ;
+    colav:preconditionP "slotSwapcOverload = true" ;
     colav:priority 74 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SWaPCLimit .
+    colav:ruleId "R18" ;
+    colav:ruleSource colav:SWaPCLimit ;
+    colav:scopeQ "Монокулярная курсовая камера" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotTargetResolution "640x360" . }\r
+WHERE {\r
+  ?node colav:slotSwapcOverload true .\r
+  FILTER NOT EXISTS { ?node colav:slotTargetResolution "640x360" . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R19 a colav:ProductionRule ;
-    colav:ruleId "R19" ;
     rdfs:label "R19: Достаточная дистанция DR при безопасном TTC" ;
-    colav:scopeQ "Модель безопасной дистанции" ;
-    colav:preconditionP "slotTtcSec >= 3.5" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?obs colav:slotSafeDistanceOk true . }
-WHERE {
-  ?obs colav:slotTtcSec ?ttc .
-  FILTER(?ttc >= 3.5)
-  FILTER NOT EXISTS { ?obs colav:slotSafeDistanceOk true . }
-}""" ;
     colav:postconditionN "Подтверждено соблюдение безопасной дистанции DR" ;
+    colav:preconditionP "slotTtcSec >= 3.5" ;
     colav:priority 55 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:SafeDistanceModel .
+    colav:ruleId "R19" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Модель безопасной дистанции" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotSafeDistanceOk true . }\r
+WHERE {\r
+  ?obs colav:slotTtcSec ?ttc .\r
+  FILTER(?ttc >= 3.5)\r
+  FILTER NOT EXISTS { ?obs colav:slotSafeDistanceOk true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R20 a colav:ProductionRule ;
-    colav:ruleId "R20" ;
     rdfs:label "R20: Требование подтверждения оператора при отказе автопилота" ;
-    colav:scopeQ "Роль: Оператор БВС" ;
-    colav:preconditionP "slotSafetyMode = HOVER_BRAKE_FAILSAFE" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?tel colav:slotOperatorAlertRequired true . }
-WHERE {
-  ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" .
-  FILTER NOT EXISTS { ?tel colav:slotOperatorAlertRequired true . }
-}""" ;
     colav:postconditionN "Сформирован запрос оператору на ручное вмешательство" ;
+    colav:preconditionP "slotSafetyMode = HOVER_BRAKE_FAILSAFE" ;
     colav:priority 88 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:EmergencyTTCThreshold .
+    colav:ruleId "R20" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Роль: Оператор БВС" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?tel colav:slotOperatorAlertRequired true . }\r
+WHERE {\r
+  ?tel colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" .\r
+  FILTER NOT EXISTS { ?tel colav:slotOperatorAlertRequired true . }\r
+}""" ;
+    colav:specificity 1 .
 
 colav:Rule_R21 a colav:ProductionRule ;
-    colav:ruleId "R21" ;
     rdfs:label "R21: Полноценный плотный поток при соблюдении бюджета FPS" ;
-    colav:scopeQ "Модуль оптического потока" ;
-    colav:preconditionP "slotFpsBudgetOk = true" ;
-    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>
-INSERT { ?node colav:slotFlowMethod "DENSE_DIS_FLOW" . }
-WHERE {
-  ?node colav:slotFpsBudgetOk true .
-  FILTER NOT EXISTS { ?node colav:slotFlowMethod "DENSE_DIS_FLOW" . }
-}""" ;
     colav:postconditionN "Разрешён плотный оптический поток DENSE_DIS_FLOW" ;
+    colav:preconditionP "slotFpsBudgetOk = true" ;
     colav:priority 60 ;
-    colav:specificity 1 ;
-    colav:ruleSource colav:RealtimeRegulation .
+    colav:ruleId "R21" ;
+    colav:ruleSource colav:RealtimeRegulation ;
+    colav:scopeQ "Модуль оптического потока" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?node colav:slotFlowMethod "DENSE_DIS_FLOW" . }\r
+WHERE {\r
+  ?node colav:slotFpsBudgetOk true .\r
+  FILTER NOT EXISTS { ?node colav:slotFlowMethod "DENSE_DIS_FLOW" . }\r
+}""" ;
+    colav:specificity 1 .
+
+colav:RulesGraph rdfs:label "Граф продукционных правил COLAV"@ru .
+
+colav:Rule_R03 a colav:ProductionRule ;
+    rdfs:label "R03: Выбор манёвра уклонения влево" ;
+    colav:conflictsWith colav:Rule_R05 ;
+    colav:postconditionN "Выдана команда манёвра STEER_LEFT" ;
+    colav:preconditionP "slotFsmState = ALERT_CRITICAL и левый коридор свободен" ;
+    colav:priority 70 ;
+    colav:ruleId "R03" ;
+    colav:ruleSource colav:SafeDistanceModel ;
+    colav:scopeQ "Советник коридора (CorridorAdvisor)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotManeuverCmd "STEER_LEFT" . }\r
+WHERE {\r
+  ?obs colav:slotFsmState "ALERT_CRITICAL" ;\r
+       colav:slotCorridorLeftClear true .\r
+  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "STEER_LEFT" . }\r
+}""" ;
+    colav:specificity 2 .
+
+colav:Rule_R05 a colav:ProductionRule ;
+    rdfs:label "R05: Приоритетное экстренное торможение при сверхмалом TTC" ;
+    colav:conflictsWith colav:Rule_R03 ;
+    colav:postconditionN "Выдана приоритетная команда экстренного торможения HOVER_BRAKE" ;
+    colav:preconditionP "slotFsmState = ALERT_CRITICAL и slotTtcSec < 1.5" ;
+    colav:priority 95 ;
+    colav:ruleId "R05" ;
+    colav:ruleSource colav:EmergencyTTCThreshold ;
+    colav:scopeQ "Советник коридора (CorridorAdvisor)" ;
+    colav:sparqlUpdate """PREFIX colav: <http://colav.org/kb#>\r
+INSERT { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }\r
+WHERE {\r
+  ?obs colav:slotFsmState "ALERT_CRITICAL" ;\r
+       colav:slotTtcSec ?ttc .\r
+  FILTER(?ttc < 1.5)\r
+  FILTER NOT EXISTS { ?obs colav:slotManeuverCmd "HOVER_BRAKE" . }\r
+}""" ;
+    colav:specificity 3 .
+
