@@ -468,7 +468,7 @@ class RebuildPipeline:
         steps.append(PipelineStep(1, "Проверка", "ok", f"Синтаксис SPARQL Update и слоты корректны. Конфликтов: {len(conflicts)}."))
 
         sg = self.store.graph("semnet")
-        src_uri = URIRef(rule_source_uri) if rule_source_uri else COLAV.RuleSafeSeparation
+        src_uri = URIRef(rule_source_uri) if rule_source_uri else COLAV.RealtimeRegulation
         src_ok = (src_uri, RDF.type, COLAV.Concept) in sg
         steps.append(PipelineStep(2, "Сеть", "ok" if src_ok else "warning", f"Источник в сети: {_lit_str(src_uri)}"))
         steps.append(PipelineStep(3, "Фреймы", "ok", f"Проверены свойства: {', '.join(sorted(referenced)) or 'нет'}."))

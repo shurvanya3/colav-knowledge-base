@@ -8,7 +8,7 @@ colav:RuleR22 a colav:ProductionRule ;
     colav:preconditionP "Задержка обработки кадра выше 60 мс"@ru ;
     colav:priority 90 ;
     colav:ruleId "R22" ;
-    colav:ruleSource colav:RuleSafeSeparation ;
+    colav:ruleSource colav:RealtimeRegulation ;
     colav:scopeQ "HUD и детектор"@ru ;
     colav:sparqlUpdate """INSERT { ?x colav:slotFsmState "DEGRADED_HUD" . }
 WHERE { ?x colav:slotLatencyMs ?lat . FILTER(?lat > 60.0) }""" ;
