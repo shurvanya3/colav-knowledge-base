@@ -10,7 +10,7 @@ colav:InstCameraBackup a colav:MonoCameraFrame ;
     colav:slotFrameRateHz 25.0 ;
     colav:slotResolutionWidth 480 ;
     colav:slotStatus "standby" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstDetectorNode a colav:DetectorModuleFrame ;
     rdfs:label "Узел детекции препятствий YOLO-Nano"@ru ;
@@ -21,7 +21,7 @@ colav:InstDetectorNode a colav:DetectorModuleFrame ;
     colav:slotRunsOn colav:InstJetsonOrin ;
     colav:slotStatus "active" ;
     colav:slotUsesSensor colav:InstCameraFront ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstNablyudeniePrepyatstviyaYoloe a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение препятствия YOLOE"@ru ;
@@ -33,7 +33,7 @@ colav:InstNablyudeniePrepyatstviyaYoloe a colav:ObstacleObservationFrame ;
     colav:slotSectorRisk 45.0 ;
     colav:slotThreatGrade "CRITICAL" ;
     colav:slotTtcSec 1.2 ;
-    colav:updatedBy "user" .
+    colav:updatedBy "ShIA" .
 
 colav:InstObsBuilding a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение: фасад здания (слева)"@ru ;
@@ -44,7 +44,7 @@ colav:InstObsBuilding a colav:ObstacleObservationFrame ;
     colav:slotSafeDistanceOk true ;
     colav:slotSectorRisk 15.0 ;
     colav:slotTtcSec 4.2 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstObsPole a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение: опора ЛЭП (справа)"@ru ;
@@ -54,7 +54,7 @@ colav:InstObsPole a colav:ObstacleObservationFrame ;
     colav:slotRiskLevel "MEDIUM" ;
     colav:slotSectorRisk 28.0 ;
     colav:slotTtcSec 2.3 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstObsWire a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение: трос (центр)"@ru ;
@@ -65,7 +65,7 @@ colav:InstObsWire a colav:ObstacleObservationFrame ;
     colav:slotSectorRisk 55.0 ;
     colav:slotThreatGrade "CRITICAL" ;
     colav:slotTtcSec 1.1 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstOpticalFlowNode a colav:OpticalFlowModuleFrame ;
     rdfs:label "Узел оптического потока Farneback/FOE"@ru ;
@@ -76,7 +76,7 @@ colav:InstOpticalFlowNode a colav:OpticalFlowModuleFrame ;
     colav:slotRunsOn colav:InstJetsonOrin ;
     colav:slotStatus "active" ;
     colav:slotUsesSensor colav:InstCameraFront ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstSitFoeFailure a colav:FOEFailureSituation ;
     rdfs:label "Экземпляр ситуации: Отказ FOE над водной гладью"@ru ;
@@ -85,7 +85,7 @@ colav:InstSitFoeFailure a colav:FOEFailureSituation ;
     colav:slotIsAtypical true ;
     colav:slotMonitoredBy colav:InstOperatorMain ;
     colav:slotRecommendedAction "fallback_to_semantic_mask_and_slow_down" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstSitNormal a colav:NormalFlightSituation ;
     rdfs:label "Экземпляр ситуации: Штатный полёт"@ru ;
@@ -94,7 +94,7 @@ colav:InstSitNormal a colav:NormalFlightSituation ;
     colav:slotIsAtypical false ;
     colav:slotMonitoredBy colav:InstOperatorMain ;
     colav:slotRecommendedAction "continue_flight" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstSitRisk a colav:CollisionRiskSituation ;
     rdfs:label "Экземпляр ситуации: Опасное сближение"@ru ;
@@ -103,7 +103,7 @@ colav:InstSitRisk a colav:CollisionRiskSituation ;
     colav:slotIsAtypical false ;
     colav:slotMonitoredBy colav:InstAutopilotPX4 ;
     colav:slotRecommendedAction "emergency_brake_or_evade" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstTelemetryLowTexture a colav:TelemetryFrame ;
     rdfs:label "Телеметрия кадра #1099 (потеря текстуры)"@ru ;
@@ -114,7 +114,7 @@ colav:InstTelemetryLowTexture a colav:TelemetryFrame ;
     colav:slotOperatorAlertRequired true ;
     colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" ;
     colav:slotTextureScore 0.12 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:ScenarioObs_20261214152711683828 a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение сценария 20261214152711683828"@ru ;
@@ -269,7 +269,7 @@ colav:AutopilotRoleFrame a colav:RolePrototype,
     rdfs:label "Роль: Внешний контур автопилота"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:ExternalControlLoop ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:CollisionRiskSituation a colav:SituationFrame,
@@ -277,7 +277,7 @@ colav:CollisionRiskSituation a colav:SituationFrame,
     rdfs:label "Ситуация: Угроза столкновения"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:EmergencyBrakeCommand ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:DetectorModuleFrame a colav:FramePrototype,
@@ -285,14 +285,14 @@ colav:DetectorModuleFrame a colav:FramePrototype,
     rdfs:label "Модуль семантической детекции"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:SemanticDetection ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:VisionModuleFrame .
 
 colav:FOEFailureSituation a colav:SituationFrame,
         owl:Class ;
     rdfs:label "Нетипичная ситуация: Отказ оценки FOE / потеря текстуры"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:InstAutopilotPX4 a colav:AutopilotRoleFrame ;
@@ -300,7 +300,7 @@ colav:InstAutopilotPX4 a colav:AutopilotRoleFrame ;
     colav:createdAt "2026-12-10T10:08:00+00:00"^^xsd:dateTime ;
     colav:slotEntityId "ROLE-AP-01" ;
     colav:slotStatus "active" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstObsTree a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение: крона дерева (центр)"@ru ;
@@ -312,7 +312,7 @@ colav:InstObsTree a colav:ObstacleObservationFrame ;
     colav:slotSectorRisk 42.0 ;
     colav:slotThreatGrade "CRITICAL" ;
     colav:slotTtcSec 1.4 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstTelemetryNominal a colav:TelemetryFrame ;
     rdfs:label "Телеметрия кадра #1042 (норма)"@ru ;
@@ -320,14 +320,14 @@ colav:InstTelemetryNominal a colav:TelemetryFrame ;
     colav:slotEntityId "TEL-1042" ;
     colav:slotFoeValid true ;
     colav:slotTextureScore 0.88 ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:NormalFlightSituation a colav:SituationFrame,
         owl:Class ;
     rdfs:label "Ситуация: Штатный полёт"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:AutonomousFlight ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:OperatorRoleFrame a colav:RolePrototype,
@@ -335,7 +335,7 @@ colav:OperatorRoleFrame a colav:RolePrototype,
     rdfs:label "Роль: Оператор БВС"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:UAVOperator ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:OpticalFlowModuleFrame a colav:FramePrototype,
@@ -343,14 +343,14 @@ colav:OpticalFlowModuleFrame a colav:FramePrototype,
     rdfs:label "Модуль оптического потока и FOE"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:OpticalFlowCalc ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:VisionModuleFrame .
 
 colav:HardwareNodeFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Аппаратный узел"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:InstCameraFront a colav:MonoCameraFrame ;
@@ -360,34 +360,34 @@ colav:InstCameraFront a colav:MonoCameraFrame ;
     colav:slotFrameRateHz 30.0 ;
     colav:slotResolutionWidth 480 ;
     colav:slotStatus "active" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstJetsonOrin a colav:OnboardComputeFrame ;
     rdfs:label "Вычислитель Jetson Orin NX"@ru ;
     colav:createdAt "2026-12-10T10:05:00+00:00"^^xsd:dateTime ;
     colav:slotEntityId "COMP-01" ;
     colav:slotStatus "active" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:InstOperatorMain a colav:OperatorRoleFrame ;
     rdfs:label "Оператор наземной станции №1"@ru ;
     colav:createdAt "2026-12-10T10:08:00+00:00"^^xsd:dateTime ;
     colav:slotEntityId "ROLE-OP-01" ;
     colav:slotStatus "active" ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 
 colav:OnboardComputeFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Бортовой вычислитель"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:HardwareNodeFrame .
 
 colav:VisionModuleFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Модуль компьютерного зрения"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SoftwareModuleFrame .
 
 colav:DataPacketFrame a colav:FramePrototype,
@@ -395,7 +395,7 @@ colav:DataPacketFrame a colav:FramePrototype,
     rdfs:label "Информационный пакет"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:MetricsPacketJSON ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:MonoCameraFrame a colav:FramePrototype,
@@ -403,28 +403,28 @@ colav:MonoCameraFrame a colav:FramePrototype,
     rdfs:label "Монокулярная курсовая камера"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:MonoCamera ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SensorNodeFrame .
 
 colav:SensorNodeFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Сенсорный узел"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:HardwareNodeFrame .
 
 colav:TelemetryFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Пакет телеметрии и FOE"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:DataPacketFrame .
 
 colav:SoftwareModuleFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Программный модуль"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
 colav:ObstacleObservationFrame a colav:FramePrototype,
@@ -432,12 +432,12 @@ colav:ObstacleObservationFrame a colav:FramePrototype,
     rdfs:label "Наблюдение препятствия"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
     colav:mapsToConcept colav:TTCMetric ;
-    colav:updatedBy "kt3-coder" ;
+    colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:DataPacketFrame .
 
 colav:SystemEntityFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Сущность подсистемы COLAV"@ru ;
     colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "kt3-coder" .
+    colav:updatedBy "ShIA" .
 

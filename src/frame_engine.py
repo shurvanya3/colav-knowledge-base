@@ -329,7 +329,7 @@ class FrameEngine:
         class_uri_str: str,
         slot_values: Dict[str, Any],
         instance_uri_str: Optional[str] = None,
-        author: str = "user",
+        author: str = "ShIA",
     ) -> Tuple[bool, str, Optional[str]]:
         """Создаёт или обновляет фрейм-экземпляр с проверкой SHACL и запуском IF-ADDED."""
         candidate = _clone_graph(self.frames_graph)
@@ -384,7 +384,7 @@ class FrameEngine:
         parent_class_uri_str: str,
         kind: str = "prototype",
         maps_to_concept_uri: Optional[str] = None,
-        author: str = "user",
+        author: str = "ShIA",
     ) -> Tuple[bool, str, Optional[str]]:
         """Добавляет новый фрейм-прототип в иерархию rdfs:subClassOf."""
         fg = self.frames_graph
