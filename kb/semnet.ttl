@@ -6,7 +6,7 @@ colav:ActiveReactionObstacle a colav:Concept ;
     rdfs:label "Объект с активной реакцией"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:AvoidanceDecision ;
     colav:rel_isA colav:DynamicObstacle ;
     rdfs:comment "Подтип динамического препятствия, способный кооперативно маневрировать при сближении с БВС."@ru .
@@ -15,7 +15,7 @@ colav:CMOThinObstacleFilter a colav:Concept ;
     rdfs:label "Фильтр тонких препятствий (CMO)"@ru ;
     colav:createdAt "2026-12-10"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:DangerMask ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_servesGoal colav:RecallMetric ;
@@ -26,7 +26,7 @@ colav:ContextualObstacle a colav:Concept ;
     rdfs:label "Контекстуальное препятствие"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Obstacle ;
     colav:rel_observedIn colav:CollisionThreatAssessment ;
     rdfs:comment "Элемент агрессивной или оптически сложной среды: вода, огонь, стеклянный фасад, горизонт."@ru .
@@ -35,7 +35,7 @@ colav:CorridorAdvisor a colav:Concept ;
     rdfs:label "Советчик безопасного коридора (CorridorAdvisor)"@ru ;
     colav:createdAt "2026-12-10"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:AvoidanceDecision ;
     colav:rel_creates colav:EmergencyBrakeCommand ;
     colav:rel_partOf colav:COLAVSubsystem ;
@@ -47,7 +47,7 @@ colav:DetektorYoloe a colav:Concept ;
     rdfs:label "Детектор YOLOE"@ru ;
     colav:createdAt "2026-12-14"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "user"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:SemanticMask ;
     colav:rel_isA colav:SemanticDetectorModule ;
     rdfs:comment "Модуль семантической детекции/сегментации с поддержкой текстовых промптов и prompt-free режима."@ru .
@@ -56,7 +56,7 @@ colav:ExternalControlLoop a colav:Concept ;
     rdfs:label "Внешний контур управления"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RoleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Role ;
     colav:rel_performs colav:AvoidanceDecision ;
     colav:rel_uses colav:EmergencyBrakeCommand,
@@ -67,7 +67,7 @@ colav:FarnebackAlgorithm a colav:Concept ;
     rdfs:label "Алгоритм Фарнебека (CUDA)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:OpticalFlowField ;
     colav:rel_hasMetric colav:FPSMetric ;
     colav:rel_instanceOf colav:OpticalFlowModule ;
@@ -77,7 +77,7 @@ colav:FoeTtcModule a colav:Concept ;
     rdfs:label "Модуль расчёта FOE и TTC (foe_ttc.py)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:FocusOfExpansion,
         colav:TTCMetric ;
     colav:rel_partOf colav:COLAVSubsystem ;
@@ -89,7 +89,7 @@ colav:FrameCaptureResize a colav:Concept ;
     rdfs:label "Захват и масштабирование кадра"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_partOf colav:AutonomousFlight ;
     colav:rel_precedes colav:OpticalFlowCalc,
         colav:SemanticDetection ;
@@ -101,7 +101,7 @@ colav:HybridAlertFSM a colav:Concept ;
     rdfs:label "Гибридный автомат тревог (HybridAlertFSM)"@ru ;
     colav:createdAt "2026-12-10"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:AvoidanceDecision ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_servesGoal colav:FlightSafetyGoal ;
@@ -113,7 +113,7 @@ colav:JetsonOrinNX a colav:Concept ;
     rdfs:label "Вычислитель NVIDIA Jetson Orin NX"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasMetric colav:FPSMetric,
         colav:LatencyMetric ;
     colav:rel_instanceOf colav:OnboardComputer ;
@@ -123,7 +123,7 @@ colav:KlassifikatorSfc a colav:Concept ;
     rdfs:label "Классификатор СfC"@ru ;
     colav:createdAt "2026-12-15"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "user"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_uses colav:MambaFeatureVector ;
     rdfs:comment "Одна из альтернативных временных моделей \"Closed-form Continious-time\". Учитывает dt и поддерживает экспорт в ONNX."@ru .
@@ -132,7 +132,7 @@ colav:LiveObjectPredictor a colav:Concept ;
     rdfs:label "Объектный предиктор траекторий (LiveObjectPredictor)"@ru ;
     colav:createdAt "2026-12-10"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:CollisionThreatAssessment ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_servesGoal colav:RecallMetric ;
@@ -144,7 +144,7 @@ colav:MambaClassifierModule a colav:Concept ;
     rdfs:label "Предиктивный классификатор Mamba"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:AvoidanceDecision ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_uses colav:MambaFeatureVector ;
@@ -154,7 +154,7 @@ colav:OnboardProfiler a colav:Concept ;
     rdfs:label "Бортовой профилировщик (OnboardProfiler)"@ru ;
     colav:createdAt "2026-12-10"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:BenchVerification ;
     colav:rel_creates colav:MetricsPacketJSON ;
     colav:rel_hasMetric colav:FPSMetric,
@@ -166,7 +166,7 @@ colav:SWaPCLimit a colav:Concept ;
     rdfs:label "Ограничения SWaP-C"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RuleLimitGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_regulates colav:COLAVSubsystem,
         colav:OnboardComputer,
         colav:SmallUAV ;
@@ -177,7 +177,7 @@ colav:SafeDistanceModel a colav:Concept ;
     rdfs:label "Модель безопасной дистанции (DR)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RuleLimitGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_regulates colav:AutonomousFlight,
         colav:MonoCamera ;
     colav:rel_servesGoal colav:FlightSafetyGoal ;
@@ -187,7 +187,7 @@ colav:StaticObstacle a colav:Concept ;
     rdfs:label "Статическое препятствие"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Obstacle ;
     colav:rel_observedIn colav:OpticalFlowCalc ;
     rdfs:comment "Неподвижный объект с неизменными координатами: здания, провода ЛЭП, деревья и ветви."@ru .
@@ -196,7 +196,7 @@ colav:TestEngineer a colav:Concept ;
     rdfs:label "Инженер-испытатель"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RoleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Role ;
     colav:rel_performs colav:BenchVerification ;
     colav:rel_uses colav:MetricsPacketJSON,
@@ -207,7 +207,7 @@ colav:UAVOperator a colav:Concept ;
     rdfs:label "Оператор БВС"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RoleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Role ;
     colav:rel_performs colav:AutonomousFlight ;
     colav:rel_uses colav:DangerMask,
@@ -218,7 +218,7 @@ colav:VebHud a colav:Concept ;
     rdfs:label "Веб-HUD"@ru ;
     colav:createdAt "2026-12-15"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "user"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_partOf colav:COLAVSubsystem ;
     colav:rel_uses colav:MetricsPacketJSON ;
     rdfs:comment "Локальный веб-сервер для отображения телеметрии оператору и живой подстройки порогов HybridAlertFSM"@ru .
@@ -227,7 +227,7 @@ colav:CenterDangerThreshold a colav:Concept ;
     rdfs:label "Порог опасной доли в центре (0,15)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RuleLimitGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_controlsThreshold colav:SectorRiskDensity ;
     colav:rel_regulates colav:COLAVSubsystem,
         colav:CollisionThreatAssessment ;
@@ -237,7 +237,7 @@ colav:DynamicObstacle a colav:Concept ;
     rdfs:label "Динамическое препятствие"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:Obstacle ;
     colav:rel_observedIn colav:SemanticDetection ;
     rdfs:comment "Подвижный объект: наземный транспорт, птицы, другие воздушные суда."@ru .
@@ -246,7 +246,7 @@ colav:EmergencyTTCThreshold a colav:Concept ;
     rdfs:label "Порог экстренного торможения (TTC < 2,0 с)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RuleLimitGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_conditionFor colav:AvoidanceDecision ;
     colav:rel_controlsThreshold colav:TTCMetric ;
     colav:rel_regulates colav:AvoidanceDecision,
@@ -257,7 +257,7 @@ colav:FlightController a colav:Concept ;
     rdfs:label "Полётный контроллер"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:PhysicalObject ;
     colav:rel_partOf colav:SmallUAV ;
     colav:rel_performs colav:AvoidanceDecision ;
@@ -267,7 +267,7 @@ colav:ObservationSensor a colav:Concept ;
     rdfs:label "Датчик наблюдения"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasMetric colav:FPSMetric ;
     colav:rel_isA colav:PhysicalObject ;
     colav:rel_partOf colav:SmallUAV ;
@@ -277,7 +277,7 @@ colav:OpticalSensor a colav:Concept ;
     rdfs:label "Оптический датчик"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:VideoStream ;
     colav:rel_isA colav:ObservationSensor ;
     rdfs:comment "Пассивный датчик наблюдения, регистрирующий изображение без активного зондирования."@ru .
@@ -286,7 +286,7 @@ colav:ROS2AndMAVLink a colav:Concept ;
     rdfs:label "Узел ROS 2 и шина MAVLink"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:AvoidanceDecision ;
     colav:rel_uses colav:EmergencyBrakeCommand,
         colav:FlightController,
@@ -297,7 +297,7 @@ colav:EgoMotionCompensation a colav:Concept ;
     rdfs:label "Компенсация собственного движения (Ego-motion)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:DangerMask ;
     colav:rel_partOf colav:AutonomousFlight ;
     colav:rel_precedes colav:CollisionThreatAssessment ;
@@ -309,7 +309,7 @@ colav:OpticalFlowModule a colav:Concept ;
     rdfs:label "Модуль оптического потока (flow.py)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:OpticalFlowCalc ;
     colav:rel_creates colav:OpticalFlowField ;
     colav:rel_partOf colav:COLAVSubsystem ;
@@ -319,7 +319,7 @@ colav:RealtimeRegulation a colav:Concept ;
     rdfs:label "Регламент реального времени"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RuleLimitGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_controlsThreshold colav:FPSMetric,
         colav:LatencyMetric ;
     colav:rel_regulates colav:COLAVSubsystem,
@@ -331,7 +331,7 @@ colav:SemanticDetectorModule a colav:Concept ;
     rdfs:label "Модуль семантической сегментации (detector.py)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:SemanticDetection ;
     colav:rel_creates colav:SemanticMask ;
     colav:rel_partOf colav:COLAVSubsystem ;
@@ -341,7 +341,7 @@ colav:BenchVerification a colav:Concept ;
     rdfs:label "Стендовая верификация конвейера"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:MetricsPacketJSON ;
     colav:rel_hasMetric colav:FPSMetric,
         colav:LatencyMetric,
@@ -353,7 +353,7 @@ colav:MonoCamera a colav:Concept ;
     rdfs:label "Монокулярная курсовая камера"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:VideoStream ;
     colav:rel_isA colav:OpticalSensor ;
     colav:rel_partOf colav:SmallUAV ;
@@ -363,7 +363,7 @@ colav:Obstacle a colav:Concept ;
     rdfs:label "Препятствие"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:CollisionThreatAssessment ;
     colav:rel_isA colav:PhysicalObject ;
     colav:rel_observedIn colav:CollisionThreatAssessment,
@@ -374,7 +374,7 @@ colav:OnboardComputer a colav:Concept ;
     rdfs:label "Бортовой вычислительный модуль"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasMetric colav:LatencyMetric ;
     colav:rel_isA colav:PhysicalObject ;
     colav:rel_partOf colav:SmallUAV ;
@@ -384,7 +384,7 @@ colav:OpticalFlowCalc a colav:Concept ;
     rdfs:label "Вычисление оптического потока"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:OpticalFlowField ;
     colav:rel_partOf colav:AutonomousFlight ;
     colav:rel_precedes colav:EgoMotionCompensation ;
@@ -396,7 +396,7 @@ colav:Role a colav:Concept ;
     rdfs:label "Роль"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:RoleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_uses colav:MetricsPacketJSON ;
     rdfs:comment "Абстрактное понятие участника или потребителя результатов работы подсистемы."@ru .
 
@@ -404,7 +404,7 @@ colav:SectorRiskDensity a colav:Concept ;
     rdfs:label "Плотность риска в секторе"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasValue colav:CenterDangerThreshold ;
     rdfs:comment "Процент опасных пикселей в левом, центральном или правом секторе кадра."@ru .
 
@@ -412,7 +412,7 @@ colav:SemanticDetection a colav:Concept ;
     rdfs:label "Семантическое распознавание (YOLO)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:SemanticMask ;
     colav:rel_partOf colav:AutonomousFlight ;
     colav:rel_precedes colav:EgoMotionCompensation ;
@@ -424,7 +424,7 @@ colav:EmergencyBrakeCommand a colav:Concept ;
     rdfs:label "Команда экстренного торможения"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:AvoidanceDecision ;
     rdfs:comment "Безусловное управляющее сообщение MAVLink для немедленной остановки БВС."@ru .
 
@@ -432,7 +432,7 @@ colav:FocusOfExpansion a colav:Concept ;
     rdfs:label "Фокус расширения (FOE)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:TTCMetric ;
     colav:rel_partOf colav:MetricsPacketJSON ;
     rdfs:comment "Сингулярная точка расхождения векторов потока, указывающая направление поступательного движения БВС."@ru .
@@ -441,7 +441,7 @@ colav:MambaFeatureVector a colav:Concept ;
     rdfs:label "Вектор признаков Mamba"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_conditionFor colav:AvoidanceDecision ;
     rdfs:comment "Упорядоченный вектор из 20 признаков кадра (9 базовых по секторам и FOE + inv_ttc + 9 ячеек сетки 3x3 вокруг FOE + low_texture_flag) для окна из 15 кадров."@ru .
 
@@ -449,7 +449,7 @@ colav:PhysicalObject a colav:Concept ;
     rdfs:label "Физический объект"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_observedIn colav:VideoStream ;
     rdfs:comment "Базовая материальная сущность в составе комплекса БВС или окружающей среды."@ru .
 
@@ -457,7 +457,7 @@ colav:SmallUAV a colav:Concept ;
     rdfs:label "БВС малого класса"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:PhysicalObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:PhysicalObject ;
     colav:rel_performs colav:AutonomousFlight ;
     rdfs:comment "Беспилотное воздушное судно мультироторного типа с полезной нагрузкой 0,5–0,75 кг."@ru .
@@ -466,7 +466,7 @@ colav:TTCMetric a colav:Concept ;
     rdfs:label "Время до столкновения (TTC)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasValue colav:EmergencyTTCThreshold ;
     rdfs:comment "Расчётное время в секундах до контакта БВС с препятствием по оптическому потоку и FOE."@ru .
 
@@ -474,7 +474,7 @@ colav:RecallMetric a colav:Concept ;
     rdfs:label "Полнота обнаружения (Recall)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_isA colav:FlightSafetyGoal ;
     rdfs:comment "Приоритетный показатель качества: доля своевременно выявленных реальных препятствий."@ru .
 
@@ -482,7 +482,7 @@ colav:SemanticMask a colav:Concept ;
     rdfs:label "Маска семантических объектов"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_partOf colav:DangerMask ;
     rdfs:comment "Бинарная маска пикселей, отнесённых детектором YOLO к известным классам препятствий."@ru .
 
@@ -490,7 +490,7 @@ colav:DangerMask a colav:Concept ;
     rdfs:label "Маска опасного движения"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:SectorRiskDensity ;
     rdfs:comment "Объединённая бинарная карта пространственно-временных угроз на кадре."@ru .
 
@@ -498,7 +498,7 @@ colav:OpticalFlowField a colav:Concept ;
     rdfs:label "Поле оптического потока"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_causes colav:FocusOfExpansion ;
     rdfs:comment "Двумерное поле векторов смещения пикселей (u, v) между двумя последовательными кадрами."@ru .
 
@@ -507,7 +507,7 @@ colav:CollisionThreatAssessment a colav:Concept ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
     colav:isEventNode true ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:MambaFeatureVector,
         colav:SectorRiskDensity,
         colav:TTCMetric ;
@@ -524,14 +524,14 @@ colav:FlightSafetyGoal a colav:Concept ;
     rdfs:label "Обеспечение безопасности полёта"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     rdfs:comment "Главная цель подсистемы: предотвращение столкновений БВС с препятствиями."@ru .
 
 colav:LatencyMetric a colav:Concept ;
     rdfs:label "Задержка обработки (Latency)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasValue colav:RealtimeRegulation ;
     rdfs:comment "Время обработки одного кадра конвейером в миллисекундах (критически <= 60 мс, цель < 33 мс)."@ru .
 
@@ -539,7 +539,7 @@ colav:FPSMetric a colav:Concept ;
     rdfs:label "Частота обработки (FPS)"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:GoalMetricGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasValue colav:RealtimeRegulation ;
     rdfs:comment "Число кадров видеопотока, обрабатываемых подсистемой за одну секунду (цель > 30 кадр/с)."@ru .
 
@@ -547,7 +547,7 @@ colav:MetricsPacketJSON a colav:Concept ;
     rdfs:label "Пакет метрик JSON"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasMetric colav:FPSMetric,
         colav:LatencyMetric,
         colav:TTCMetric ;
@@ -557,7 +557,7 @@ colav:AutonomousFlight a colav:Concept ;
     rdfs:label "Автономный полёт БВС"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_hasMetric colav:FPSMetric,
         colav:LatencyMetric ;
     colav:rel_servesGoal colav:FlightSafetyGoal ;
@@ -567,14 +567,14 @@ colav:VideoStream a colav:Concept ;
     rdfs:label "Видеопоток"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:InfoObjectGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     rdfs:comment "Последовательность входных кадров от монокулярной курсовой камеры БВС."@ru .
 
 colav:AvoidanceDecision a colav:Concept ;
     rdfs:label "Принятие решения об уклонении или торможении"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:ProcessGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_creates colav:EmergencyBrakeCommand,
         colav:MetricsPacketJSON ;
     colav:rel_partOf colav:AutonomousFlight ;
@@ -586,7 +586,7 @@ colav:COLAVSubsystem a colav:Concept ;
     rdfs:label "Подсистема COLAV"@ru ;
     colav:createdAt "2026-12-03"^^xsd:date ;
     colav:inGroup colav:SystemModuleGroup ;
-    colav:modifiedBy "developer"@ru ;
+    colav:modifiedBy "ShIA"@ru ;
     colav:rel_automates colav:AutonomousFlight,
         colav:BenchVerification ;
     colav:rel_hasMetric colav:FPSMetric,

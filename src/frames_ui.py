@@ -71,18 +71,44 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
             "situation": "Ситуация",
             "instance": "Экземпляр",
         }
-        legend_html = (
-            "<div style='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;'>"
-            "<span style='font-size:12px;font-weight:600;margin-right:4px;'>Типы фреймов:</span>"
-            + "".join(
-                f"<span style='display:inline-block;padding:2px 8px;border-radius:10px;"
-                f"background:{color_map[k]}22;border:1px solid {color_map[k]};font-size:12px;'>"
-                f"● {kind_labels[k]}</span>"
-                for k in ("prototype", "role", "situation", "instance")
-            )
-            + "</div>"
+        frame_kinds_order = ["prototype", "role", "situation", "instance"]
+        fpills_css = (
+            "<style>"
+            ".st-key-frames_filter_kinds_pills button[kind='pills'], "
+            ".st-key-frames_filter_kinds_pills button[kind='pillsActive'] {"
+            "padding: 3px 10px !important; min-height: 26px !important; height: 26px !important;"
+            "border-radius: 11px !important; font-size: 14px !important; line-height: 1.2 !important; }"
+            ".st-key-frames_filter_kinds_pills button[kind='pills'] p, "
+            ".st-key-frames_filter_kinds_pills button[kind='pillsActive'] p {"
+            "font-size: 14px !important; line-height: 1.2 !important; margin: 0 !important; }"
         )
-        st.markdown(legend_html, unsafe_allow_html=True)
+        for idx, k in enumerate(frame_kinds_order, start=1):
+            c_hex = color_map[k]
+            fpills_css += (
+                f".st-key-frames_filter_kinds_pills button[kind='pillsActive']:nth-of-type({idx}) {{"
+                f"background-color: {c_hex}28 !important;"
+                f"border-color: {c_hex} !important;"
+                f"color: #F8FAFC !important; }}"
+                f".st-key-frames_filter_kinds_pills button[kind='pills']:nth-of-type({idx}) {{"
+                f"border-color: {c_hex}66 !important;"
+                f"opacity: 0.55; }}"
+            )
+        fpills_css += "</style>"
+        st.markdown(fpills_css, unsafe_allow_html=True)
+        sel_kinds = st.pills(
+            "Типы фреймов (нажмите, чтобы скрыть или показать на графе)",
+            options=frame_kinds_order,
+            default=frame_kinds_order,
+            selection_mode="multi",
+            format_func=lambda k: f"● {kind_labels[k]}",
+            key="frames_filter_kinds_pills",
+        )
+        sel_kinds_set = set(sel_kinds or [])
+        filtered_nodes = [n for n in raw_nodes if n["kind"] in sel_kinds_set]
+        visible_ids = {n["id"] for n in filtered_nodes}
+        filtered_edges = [
+            e for e in raw_edges if e["source"] in visible_ids and e["target"] in visible_ids
+        ]
 
         def _wrap(text: str, max_len: int = 18) -> str:
             words = text.split()
@@ -111,6 +137,15 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
         with f_ctrl2:
             show_edge_labels = st.checkbox("Подписи на рёбрах", value=False, key="frames_show_edge_labels")
 
+        all_frames = engine.list_prototypes() + engine.list_instances()
+        label_to_uri = {f"{f['label']} ({f['id']})": f["uri"] for f in all_frames}
+        label_to_id = {f"{f['label']} ({f['id']})": f["id"] for f in all_frames}
+        lookup_to_label: dict[str, str] = {}
+        for f in all_frames:
+            lbl = f"{f['label']} ({f['id']})"
+            lookup_to_label[f["id"]] = lbl
+            lookup_to_label[f["uri"]] = lbl
+
         nodes = [
             Node(
                 id=n["id"],
@@ -121,7 +156,7 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
                 color=color_map.get(n["kind"], "#64748B"),
                 font={"color": "#FFFFFF", "size": 13},
             )
-            for n in raw_nodes
+            for n in filtered_nodes
         ]
         edges = [
             Edge(
@@ -131,7 +166,7 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
                 title=e["label"],
                 font={"color": "#CBD5E1", "size": 11, "strokeWidth": 0, "align": "middle"},
             )
-            for e in raw_edges
+            for e in filtered_edges
         ]
         cfg = Config(
             width=920,
@@ -144,16 +179,14 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
 
     # --- Карточка фрейма и переход к сети ---
     st.subheader("Карточка фрейма (собственные и унаследованные слоты U/S/R/O)")
-    all_frames = engine.list_prototypes() + engine.list_instances()
-    label_to_uri = {f"{f['label']} ({f['id']})": f["uri"] for f in all_frames}
-    label_to_id = {f"{f['label']} ({f['id']})": f["id"] for f in all_frames}
-    lookup_to_label: dict[str, str] = {}
-    for f in all_frames:
-        lbl = f"{f['label']} ({f['id']})"
-        lookup_to_label[f["id"]] = lbl
-        lookup_to_label[f["uri"]] = lbl
-    if clicked_frame_id and clicked_frame_id in lookup_to_label:
+    pending_uri = st.session_state.pop("pending_frame_select", None)
+    if pending_uri and pending_uri in lookup_to_label:
+        st.session_state["frame_card_select"] = lookup_to_label[pending_uri]
+    prev_clicked = st.session_state.get("_prev_clicked_frame_id")
+    if clicked_frame_id and clicked_frame_id != prev_clicked and clicked_frame_id in lookup_to_label:
+        st.session_state["_prev_clicked_frame_id"] = clicked_frame_id
         st.session_state["frame_card_select"] = lookup_to_label[clicked_frame_id]
+        st.rerun()
     selected_name = st.selectbox("Выберите фрейм:", list(label_to_uri.keys()), key="frame_card_select")
 
     if selected_name:
@@ -166,7 +199,9 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
         meta3.write(f"**Автор:** `{card['updated_by']}`")
 
         if card["maps_to_concept"]:
-            st.info(f"Связь с семантической сетью (`colav:mapsToConcept`): `{card['maps_to_concept']}`")
+            concept_labels = {c["uri"]: c["label"] for c in store.get_concepts()}
+            c_label = concept_labels.get(card["maps_to_concept"], card["maps_to_concept"])
+            st.info(f"Связь с понятием семантической сети: **{c_label}** (`{card['maps_to_concept'].split('#')[-1]}`)")
             st.session_state["selected_concept_uri"] = card["maps_to_concept"]
 
         if card["slots"]:
@@ -200,6 +235,7 @@ def render_frames_tab(store: KnowledgeBaseStore, engine: FrameEngine) -> None:
                     res = engine.execute_attached_procedure("proc_check_fps_budget", card["uri"])
                     st.success(f"Результат процедуры: {res}")
 
+    st.divider()
     # --- Формы CRUD ---
     col_add_inst, col_add_proto = st.columns(2)
     with col_add_inst:

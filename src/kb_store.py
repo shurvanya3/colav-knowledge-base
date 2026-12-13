@@ -581,7 +581,7 @@ class KnowledgeBaseStore:
         label: str,
         group_uri: str,
         comment: str = "",
-        author: str = "user",
+        author: str = "ShIA",
         is_event: bool = False,
         slug: Optional[str] = None,
     ) -> dict:
@@ -638,7 +638,7 @@ class KnowledgeBaseStore:
         )
         return {"ok": True, "uri": str(candidate_uri), "event": event}
 
-    def add_edge(self, subj_uri: str, rel_uri: str, obj_uri: str, author: str = "user") -> dict:
+    def add_edge(self, subj_uri: str, rel_uri: str, obj_uri: str, author: str = "ShIA") -> dict:
         """Проверяет новую связь по словарю отношений, добавляет в граф и сохраняет."""
         ok, errors = self.validate_new_edge(subj_uri, rel_uri, obj_uri)
         if not ok:

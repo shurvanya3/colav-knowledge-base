@@ -400,15 +400,17 @@ def _render_concept_card(store: KnowledgeBaseStore, concept_uri: str, labels: Di
                 else:
                     st.error("; ".join(res["errors"]))
 
-    if st.button(
-        "Перейти к связанному фрейму",
-        key=f"goto_frame_{c['id']}",
-    ):
-        fe = _get_frame_engine(store)
-        linked = fe.find_frames_by_concept(concept_uri)
-        if linked:
-            first = linked[0]
-            st.session_state["frame_card_select"] = f"{first['label']} ({first['id']})"
+    fe = _get_frame_engine(store)
+    linked_preview = fe.find_frames_by_concept(concept_uri)
+    btn_label = (
+        f"Перейти к связанному фрейму: {linked_preview[0]['label']}"
+        if linked_preview
+        else "Перейти к связанному фрейму"
+    )
+    if st.button(btn_label, key=f"goto_frame_{c['id']}"):
+        if linked_preview:
+            first = linked_preview[0]
+            st.session_state["pending_frame_select"] = first["uri"]
             st.info(
                 f"Выбран связанный фрейм: **{first['label']}** (`{first['id']}`). "
                 "Переключитесь на вкладку **«Фреймы»** для просмотра."
@@ -429,7 +431,7 @@ def _render_edit_forms(store: KnowledgeBaseStore, groups: List[dict], concepts: 
             chosen_grp = st.selectbox("Группа понятий", options=list(grp_labels.keys()))
             new_comment = st.text_area("Определение (своими словами)", height=80)
             is_event = st.checkbox("Промежуточная вершина-событие (N-арная связь)")
-            author = st.text_input("Автор изменения", value="student")
+            author = st.text_input("Автор изменения", value="ShIA")
             submitted = st.form_submit_button("Добавить вершину")
             if submitted:
                 res = store.add_concept(
@@ -643,25 +645,19 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
     labels_by_uri = {c["uri"]: c["label"] for c in all_concepts}
 
     # Блок 1: Фильтры
-    with st.expander("Фильтры графа по группам понятий и типам отношений", expanded=False):
+    group_labels = [g["label"] for g in groups]
+    rel_labels = [r["label"] for r in rel_specs]
+    with st.expander("Фильтры графа по типам отношений и пресеты", expanded=False):
         preset_col1, preset_col2 = st.columns(2)
         if preset_col1.button("Показать только последовательность процессов («предшествует»)"):
-            st.session_state["filter_groups"] = ["Бизнес-процессы и операции"]
+            st.session_state["filter_groups_pills"] = ["Бизнес-процессы и операции"]
             st.session_state["filter_rels"] = ["предшествует"]
             st.rerun()
         if preset_col2.button("Сбросить фильтры (показать всю сеть)"):
-            st.session_state["filter_groups"] = [g["label"] for g in groups]
-            st.session_state["filter_rels"] = [r["label"] for r in rel_specs]
+            st.session_state["filter_groups_pills"] = group_labels
+            st.session_state["filter_rels"] = rel_labels
             st.rerun()
 
-        group_labels = [g["label"] for g in groups]
-        rel_labels = [r["label"] for r in rel_specs]
-        sel_groups = st.multiselect(
-            "Группы понятий",
-            options=group_labels,
-            default=st.session_state.get("filter_groups", group_labels),
-            key="filter_groups",
-        )
         sel_rels = st.multiselect(
             "Типы отношений",
             options=rel_labels,
@@ -669,25 +665,45 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
             key="filter_rels",
         )
 
+    pills_css = (
+        "<style>"
+        ".st-key-filter_groups_pills button[kind='pills'], "
+        ".st-key-filter_groups_pills button[kind='pillsActive'] {"
+        "padding: 3px 10px !important; min-height: 26px !important; height: 26px !important;"
+        "border-radius: 11px !important; font-size: 14px !important; line-height: 1.2 !important; }"
+        ".st-key-filter_groups_pills button[kind='pills'] p, "
+        ".st-key-filter_groups_pills button[kind='pillsActive'] p {"
+        "font-size: 14px !important; line-height: 1.2 !important; margin: 0 !important; }"
+    )
+    for idx, g in enumerate(groups, start=1):
+        c_hex = g["color"]
+        pills_css += (
+            f".st-key-filter_groups_pills button[kind='pillsActive']:nth-of-type({idx}) {{"
+            f"background-color: {c_hex}28 !important;"
+            f"border-color: {c_hex} !important;"
+            f"color: #F8FAFC !important; }}"
+            f".st-key-filter_groups_pills button[kind='pills']:nth-of-type({idx}) {{"
+            f"border-color: {c_hex}66 !important;"
+            f"opacity: 0.55; }}"
+        )
+    pills_css += "</style>"
+    st.markdown(pills_css, unsafe_allow_html=True)
+    sel_groups = st.pills(
+        "Группы понятий (нажмите, чтобы скрыть или показать; ◆ — N-арное событие, жёлтый — выделенный узел)",
+        options=group_labels,
+        default=st.session_state.get("filter_groups_pills", group_labels),
+        selection_mode="multi",
+        format_func=lambda lbl: f"● {lbl}",
+        key="filter_groups_pills",
+    )
+    if sel_groups is None:
+        sel_groups = []
+
     sel_group_uris = {g["uri"] for g in groups if g["label"] in sel_groups}
     sel_rel_uris = {r["uri"] for r in rel_specs if r["label"] in sel_rels}
 
     filtered_concepts = store.get_concepts(group_uris=sel_group_uris)
     filtered_edges = store.get_edges(group_uris=sel_group_uris, relation_uris=sel_rel_uris)
-
-    legend_html = (
-        "<div style='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;'>"
-        "<span style='font-size:12px;font-weight:600;margin-right:4px;'>Группы понятий:</span>"
-        + "".join(
-            f"<span style='display:inline-block;padding:2px 8px;border-radius:10px;"
-            f"background:{g['color']}22;border:1px solid {g['color']};font-size:12px;'>"
-            f"● {g['label']}</span>"
-            for g in groups
-        )
-        + "<span style='font-size:11px;color:#64748B;margin-left:6px;'>"
-        "(◆ — N-арное событие, жёлтый — выделенный узел)</span></div>"
-    )
-    st.markdown(legend_html, unsafe_allow_html=True)
 
     highlighted_nodes: Set[str] = st.session_state.get("highlighted_nodes", set())
     highlighted_edges: Set[Tuple[str, str]] = st.session_state.get("highlighted_edges", set())
@@ -738,6 +754,7 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
 
     # Выбор понятия для карточки
     st.divider()
+    st.subheader("Карточка понятия (собственные и унаследованные свойства)")
     concept_options = {f"{c['label']} ({c['group_label']})": c["uri"] for c in all_concepts}
     uri_to_opt = {v: k for k, v in concept_options.items()}
     current_uri = st.session_state.get("selected_concept_uri")
@@ -748,7 +765,7 @@ def _render_semnet_tab(store: KnowledgeBaseStore) -> None:
     opt_keys = list(concept_options.keys())
     default_idx = opt_keys.index(uri_to_opt[current_uri]) if current_uri in uri_to_opt else 0
     selected_opt = st.selectbox(
-        "Карточка понятия (выберите из списка или нажмите на вершину на графе)",
+        "Выберите понятие:",
         options=opt_keys,
         index=default_idx,
     )
