@@ -23,6 +23,17 @@ colav:InstDetectorNode a colav:DetectorModuleFrame ;
     colav:slotUsesSensor colav:InstCameraFront ;
     colav:updatedBy "ShIA" .
 
+colav:InstNablyudenieDlyaPryamogoVyvoda a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение для прямого вывода"@ru ;
+    colav:createdAt "2026-12-15T00:34:29+00:00"^^xsd:dateTime ;
+    colav:slotEntityId "OBS-FW-01" ;
+    colav:slotInvTtc 0.8333 ;
+    colav:slotRiskLevel "CRITICAL" ;
+    colav:slotSectorRisk 65.0 ;
+    colav:slotThreatGrade "CRITICAL" ;
+    colav:slotTtcSec 1.2 ;
+    colav:updatedBy "ShIA" .
+
 colav:InstNablyudeniePrepyatstviyaYoloe a colav:ObstacleObservationFrame ;
     rdfs:label "Наблюдение препятствия YOLOE"@ru ;
     colav:createdAt "2026-12-14T22:21:01+00:00"^^xsd:dateTime ;
@@ -134,6 +145,65 @@ colav:ScenarioObs_20261214152711683828 a colav:ObstacleObservationFrame ;
     colav:slotTextureScore 0.85 ;
     colav:slotThreatGrade "CRITICAL" ;
     colav:slotTtcSec 1.4 .
+
+colav:ScenarioObs_20261215001833020608 a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение сценария 20261215001833020608"@ru ;
+    colav:slotEntityId "obs_20261215001833020608"^^xsd:string ;
+    colav:slotFlowMethod "DENSE_DIS_FLOW" ;
+    colav:slotFpsBudgetOk true ;
+    colav:slotLatencyMs 25.0 ;
+    colav:slotTextureScore 0.85 .
+
+colav:ScenarioObs_20261215002111639358 a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение сценария 20261215002111639358"@ru ;
+    colav:slotActuatorMode "DYNAMIC_EVASION" ;
+    colav:slotCorridorLeftClear true ;
+    colav:slotCorridorRightClear true ;
+    colav:slotEntityId "obs_20261215002111639358"^^xsd:string ;
+    colav:slotFlowMethod "DENSE_DIS_FLOW" ;
+    colav:slotFpsBudgetOk true ;
+    colav:slotFsmState "ALERT_CRITICAL" ;
+    colav:slotInvTtc 1.0 ;
+    colav:slotLatencyMs 25.0 ;
+    colav:slotMambaProb 0.9 ;
+    colav:slotManeuverCmd "HOVER_BRAKE",
+        "STEER_LEFT" ;
+    colav:slotRiskLevel "CRITICAL" ;
+    colav:slotTextureScore 0.85 ;
+    colav:slotThreatGrade "CRITICAL" ;
+    colav:slotTtcSec 1.0 .
+
+colav:ScenarioObs_20261215002558167535 a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение сценария 20261215002558167535"@ru ;
+    colav:slotEgoMotionFallback true ;
+    colav:slotEntityId "obs_20261215002558167535"^^xsd:string ;
+    colav:slotFlowMethod "DENSE_DIS_FLOW" ;
+    colav:slotFoeValid false ;
+    colav:slotFpsBudgetOk true ;
+    colav:slotLatencyMs 25.0 ;
+    colav:slotOperatorAlertRequired true ;
+    colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" ;
+    colav:slotTextureScore 0.1 .
+
+colav:ScenarioObs_20261215002901212343 a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение сценария 20261215002901212343"@ru ;
+    colav:slotEgoMotionFallback true ;
+    colav:slotEntityId "obs_20261215002901212343"^^xsd:string ;
+    colav:slotFlowMethod "DENSE_DIS_FLOW" ;
+    colav:slotFoeValid false ;
+    colav:slotFpsBudgetOk true ;
+    colav:slotLatencyMs 25.0 ;
+    colav:slotOperatorAlertRequired true ;
+    colav:slotSafetyMode "HOVER_BRAKE_FAILSAFE" ;
+    colav:slotTextureScore 0.1 .
+
+colav:ScenarioObs_20261215103019272447 a colav:ObstacleObservationFrame ;
+    rdfs:label "Наблюдение сценария 20261215103019272447"@ru ;
+    colav:slotEntityId "obs_20261215103019272447"^^xsd:string ;
+    colav:slotFlowMethod "DENSE_DIS_FLOW" ;
+    colav:slotFpsBudgetOk true ;
+    colav:slotLatencyMs 25.0 ;
+    colav:slotTextureScore 0.85 .
 
 colav:slotEntityId a owl:DatatypeProperty ;
     rdfs:label "Идентификатор сущности"@ru ;
@@ -427,6 +497,12 @@ colav:SoftwareModuleFrame a colav:FramePrototype,
     colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:SystemEntityFrame .
 
+colav:SystemEntityFrame a colav:FramePrototype,
+        owl:Class ;
+    rdfs:label "Сущность подсистемы COLAV"@ru ;
+    colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
+    colav:updatedBy "ShIA" .
+
 colav:ObstacleObservationFrame a colav:FramePrototype,
         owl:Class ;
     rdfs:label "Наблюдение препятствия"@ru ;
@@ -434,10 +510,4 @@ colav:ObstacleObservationFrame a colav:FramePrototype,
     colav:mapsToConcept colav:TTCMetric ;
     colav:updatedBy "ShIA" ;
     rdfs:subClassOf colav:DataPacketFrame .
-
-colav:SystemEntityFrame a colav:FramePrototype,
-        owl:Class ;
-    rdfs:label "Сущность подсистемы COLAV"@ru ;
-    colav:createdAt "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
-    colav:updatedBy "ShIA" .
 

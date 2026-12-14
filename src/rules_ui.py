@@ -73,13 +73,14 @@ def render_rules_tab(store: KnowledgeBaseStore, rule_engine: RuleEngine) -> None
 
     with col_bwd:
         st.markdown("### Обратный вывод (от гипотезы)")
+        from rdflib import RDFS
         fg = store.graph("frames")
         obs_options: dict[str, str] = {"ScenarioObs_Demo": "Демо-наблюдение препятствия (ScenarioObs_Demo)"}
         for s_uri in fg.subjects(None, COLAV.ObstacleObservationFrame):
             local_name = str(s_uri).split("#")[-1].split("/")[-1]
             if local_name not in obs_options:
-                lbl = fg.value(s_uri, store.RDFS_LABEL if hasattr(store, "RDFS_LABEL") else None)
-                lbl_str = _lit_str(lbl) if lbl else local_name
+                lbl = fg.value(s_uri, RDFS.label)
+                lbl_str = str(lbl) if lbl else local_name
                 obs_options[local_name] = f"{lbl_str} ({local_name})" if lbl_str != local_name else local_name
 
         subj_input = st.selectbox(

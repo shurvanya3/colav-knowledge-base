@@ -68,3 +68,105 @@ colav:LogEvent_0011 a colav:ChangeEvent ;
     colav:payloadJson "{\"id\": 11, \"timestamp\": \"2026-12-15T01:37:50+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotThreatGrade 'CRITICAL'\", \"colav:InstNablyudeniePrepyatstviyaYoloe colav:slotFsmState 'ALERT_WARNING'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
     colav:timestamp "2026-12-15T01:37:50+03:00" .
 
+colav:LogEvent_0012 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 1, конфликтов: 0"@ru ;
+    colav:logOrder 12 ;
+    colav:payloadJson "{\"id\": 12, \"timestamp\": \"2026-12-15T03:20:38+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 1, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215001833020608 colav:slotFlowMethod 'DENSE_DIS_FLOW'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:20:38+03:00" .
+
+colav:LogEvent_0013 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы"@ru ;
+    colav:logOrder 13 ;
+    colav:payloadJson "{\"id\": 13, \"timestamp\": \"2026-12-15T03:20:38+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:20:38+03:00" .
+
+colav:LogEvent_0014 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 1, конфликтов: 0"@ru ;
+    colav:logOrder 14 ;
+    colav:payloadJson "{\"id\": 14, \"timestamp\": \"2026-12-15T03:21:47+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 1, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215002111639358 colav:slotFlowMethod 'DENSE_DIS_FLOW'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:21:47+03:00" .
+
+colav:LogEvent_0015 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы"@ru ;
+    colav:logOrder 15 ;
+    colav:payloadJson "{\"id\": 15, \"timestamp\": \"2026-12-15T03:21:47+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:21:47+03:00" .
+
+colav:LogEvent_0016 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 3, конфликтов: 0"@ru ;
+    colav:logOrder 16 ;
+    colav:payloadJson "{\"id\": 16, \"timestamp\": \"2026-12-15T03:23:08+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 3, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215002111639358 colav:slotThreatGrade 'CRITICAL'\", \"colav:ScenarioObs_20261215002111639358 colav:slotFsmState 'ALERT_CRITICAL'\", \"colav:ScenarioObs_20261215002111639358 colav:slotManeuverCmd 'HOVER_BRAKE'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:23:08+03:00" .
+
+colav:LogEvent_0017 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров"@ru ;
+    colav:logOrder 17 ;
+    colav:payloadJson "{\"id\": 17, \"timestamp\": \"2026-12-15T03:23:08+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 2: Сцена 2: Оценка угрозы столкновения -> Сработало правило R02 (slotFsmState = ALERT_CRITICAL) -> проверка коридоров\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:23:08+03:00" .
+
+colav:LogEvent_0018 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 2, конфликтов: 0"@ru ;
+    colav:logOrder 18 ;
+    colav:payloadJson "{\"id\": 18, \"timestamp\": \"2026-12-15T03:24:04+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 2, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215002111639358 colav:slotManeuverCmd 'STEER_LEFT'\", \"colav:ScenarioObs_20261215002111639358 colav:slotActuatorMode 'DYNAMIC_EVASION'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:24:04+03:00" .
+
+colav:LogEvent_0019 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию"@ru ;
+    colav:logOrder 19 ;
+    colav:payloadJson "{\"id\": 19, \"timestamp\": \"2026-12-15T03:24:04+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 3: Сцена 3: Проверка боковых коридоров и выбор манёвра -> Переход по умолчанию\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:24:04+03:00" .
+
+colav:LogEvent_0020 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена"@ru ;
+    colav:logOrder 20 ;
+    colav:payloadJson "{\"id\": 20, \"timestamp\": \"2026-12-15T03:24:45+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 4: Сцена 4: Исполнение манёвра уклонения / торможения -> Достигнута терминальная сцена\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:24:45+03:00" .
+
+colav:LogEvent_0021 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 5, конфликтов: 0"@ru ;
+    colav:logOrder 21 ;
+    colav:payloadJson "{\"id\": 21, \"timestamp\": \"2026-12-15T03:26:12+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 5, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215002558167535 colav:slotFoeValid 'false'\", \"colav:ScenarioObs_20261215002558167535 colav:slotEgoMotionFallback 'true'\", \"colav:ScenarioObs_20261215002558167535 colav:slotSafetyMode 'HOVER_BRAKE_FAILSAFE'\", \"colav:ScenarioObs_20261215002558167535 colav:slotOperatorAlertRequired 'true'\", \"colav:ScenarioObs_20261215002558167535 colav:slotFlowMethod 'DENSE_DIS_FLOW'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:26:12+03:00" .
+
+colav:LogEvent_0022 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Сработало правило R09 (slotFoeValid = false) -> переход в нетипичную сцену отказа FOE"@ru ;
+    colav:logOrder 22 ;
+    colav:payloadJson "{\"id\": 22, \"timestamp\": \"2026-12-15T03:26:12+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Сработало правило R09 (slotFoeValid = false) -> переход в нетипичную сцену отказа FOE\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:26:12+03:00" .
+
+colav:LogEvent_0023 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 5, конфликтов: 0"@ru ;
+    colav:logOrder 23 ;
+    colav:payloadJson "{\"id\": 23, \"timestamp\": \"2026-12-15T03:29:36+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 5, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215002901212343 colav:slotFoeValid 'false'\", \"colav:ScenarioObs_20261215002901212343 colav:slotEgoMotionFallback 'true'\", \"colav:ScenarioObs_20261215002901212343 colav:slotSafetyMode 'HOVER_BRAKE_FAILSAFE'\", \"colav:ScenarioObs_20261215002901212343 colav:slotOperatorAlertRequired 'true'\", \"colav:ScenarioObs_20261215002901212343 colav:slotFlowMethod 'DENSE_DIS_FLOW'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:29:36+03:00" .
+
+colav:LogEvent_0024 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Сработало правило R09 (slotFoeValid = false) -> переход в нетипичную сцену отказа FOE"@ru ;
+    colav:logOrder 24 ;
+    colav:payloadJson "{\"id\": 24, \"timestamp\": \"2026-12-15T03:29:36+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Сработало правило R09 (slotFoeValid = false) -> переход в нетипичную сцену отказа FOE\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:29:36+03:00" .
+
+colav:LogEvent_0025 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 2: Сцена 6 (Нетипичная): Отказ оценки FOE / потеря текстуры -> Достигнута терминальная сцена"@ru ;
+    colav:logOrder 25 ;
+    colav:payloadJson "{\"id\": 25, \"timestamp\": \"2026-12-15T03:29:38+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 2: Сцена 6 (Нетипичная): Отказ оценки FOE / потеря текстуры -> Достигнута терминальная сцена\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:29:38+03:00" .
+
+colav:LogEvent_0026 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 1, конфликтов: 0"@ru ;
+    colav:logOrder 26 ;
+    colav:payloadJson "{\"id\": 26, \"timestamp\": \"2026-12-15T03:34:40+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 1, конфликтов: 0\", \"added_triples\": [\"colav:InstNablyudenieDlyaPryamogoVyvoda colav:slotThreatGrade 'CRITICAL'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T03:34:40+03:00" .
+
+colav:LogEvent_0027 a colav:ChangeEvent ;
+    rdfs:label "Прямой вывод: Сработало правил: 1, конфликтов: 0"@ru ;
+    colav:logOrder 27 ;
+    colav:payloadJson "{\"id\": 27, \"timestamp\": \"2026-12-15T13:30:22+03:00\", \"action_type\": \"Прямой вывод\", \"summary\": \"Сработало правил: 1, конфликтов: 0\", \"added_triples\": [\"colav:ScenarioObs_20261215103019272447 colav:slotFlowMethod 'DENSE_DIS_FLOW'\"], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"frames.ttl\"}" ;
+    colav:timestamp "2026-12-15T13:30:22+03:00" .
+
+colav:LogEvent_0028 a colav:ChangeEvent ;
+    rdfs:label "Исполнение сценария: Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы"@ru ;
+    colav:logOrder 28 ;
+    colav:payloadJson "{\"id\": 28, \"timestamp\": \"2026-12-15T13:30:22+03:00\", \"action_type\": \"Исполнение сценария\", \"summary\": \"Шаг 1: Сцена 1: Захват кадра и проверка текстуры -> Текстура в норме (FOE достоверен) -> оценка угрозы\", \"added_triples\": [], \"removed_triples\": [], \"validation\": \"OK\", \"suggestion\": \"\", \"saved_file\": \"scenarios.ttl\"}" ;
+    colav:timestamp "2026-12-15T13:30:22+03:00" .
+
